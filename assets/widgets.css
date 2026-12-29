@@ -1,0 +1,749 @@
+/* ==========================================================
+    相册（圆形循环轮播模式，默认折叠；复用 .edu-card 折叠样式）
+    每个相册文件夹 = 一个可左右循环拖动的轮播，无需点进相册
+    ========================================================== */
+.album-mode {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+/* 相册书架：13 本相册横向排列，左右滑动 */
+.ac-shelf-wrap {
+  position: relative;
+}
+
+.ac-shelf {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;               /* 隐藏滚动条，保持干净 */
+}
+
+.ac-shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.ac-album {
+  flex: 0 0 100%;                      /* 每屏一本相册 */
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.ac-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.ac-title {
+  color: var(--deep-blue);
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ac-count {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ac-desc {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ac-head:has(.ac-desc-toggle) .ac-desc:not(.expanded) {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;               /* 默认两行截断，点击展开 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ac-desc.expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.ac-desc p { margin: 0.2em 0; }
+.ac-desc ul { margin: 0.2em 0 0.2em; padding-left: 1.25em; }
+.ac-desc li { margin-bottom: 0.1em; }
+
+.ac-desc-toggle {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--accent);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ac-desc-toggle:hover {
+  text-decoration: underline;
+}
+
+/* 书架左右箭头 */
+.ac-nav {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--glass-bg);
+  color: var(--deep-blue);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: border-color 0.3s var(--curve), color 0.3s var(--curve);
+}
+
+.ac-nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ac-nav-prev { left: -8px; }
+.ac-nav-next { right: -8px; }
+
+/* 轮播舞台：一个相册一个 */
+.ac-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.ac-track {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.ac-track.anim {
+  transition: transform 0.5s var(--curve);
+}
+
+.ac-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-panel-prev { transform: translateX(-100%); }
+.ac-panel-next { transform: translateX(100%); }
+
+.ac-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.ac-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--glass-bg);
+  color: var(--deep-blue);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.92;
+  transition: border-color 0.3s var(--curve), color 0.3s var(--curve);
+}
+
+.ac-arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ac-arrow-prev { left: 10px; }
+.ac-arrow-next { right: 10px; }
+
+html[data-theme="dark"] .ac-title,
+html[data-theme="dark"] .ac-arrow,
+html[data-theme="dark"] .ac-nav {
+  color: var(--text);
+}
+
+@media (max-width: 620px) {
+  .ac-nav {
+    display: none;                      /* 手机上直接滑动书架 */
+  }
+
+  .ac-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+}
+
+/* 大图查看（lightbox） */
+.album-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(10, 20, 35, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 40px 20px;
+}
+
+.album-lightbox[hidden] {
+  display: none !important;
+}
+
+.album-lightbox img {
+  max-width: min(92vw, 1100px);
+  max-height: 82vh;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.album-lightbox .lightbox-caption {
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 回到顶部按钮 */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s var(--curve), visibility 0.3s var(--curve), transform 0.3s var(--curve);
+  box-shadow: 0 6px 18px rgba(22, 50, 79, 0.3);
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+}
+/* ==========================================================
+    九·五、站点统计 + 日历时钟板块
+    （统计卡：累计/今日访问、访客、运行时间、动态标记；
+      日历卡：实时时钟 + 农历节日日历）
+    ========================================================== */
+.site-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1.25fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.site-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 26px 26px 24px;
+  overflow: hidden;
+}
+
+.site-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.site-card-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--deep-blue);
+  font-size: 18px;
+}
+
+.site-card-head h3::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* 动态标记：呼吸灯圆点 + “实时”字样 */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #0d7a4f;
+  background: rgba(29, 178, 106, 0.12);
+  border: 1px solid rgba(29, 178, 106, 0.35);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1db26a;
+  animation: livePulse 2s var(--curve) infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+html[data-theme="dark"] .live-badge {
+  color: #6fe3ab;
+  background: rgba(29, 178, 106, 0.16);
+  border-color: rgba(29, 178, 106, 0.45);
+}
+
+/* 统计格子 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 18px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: transform 0.3s var(--curve), box-shadow 0.3s var(--curve);
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+}
+  box-shadow: 0 6px 14px rgba(22, 50, 79, 0.08);
+}
+
+.stat-value {
+  color: var(--deep-blue);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value.small {
+  font-size: 20px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat-runtime {
+  grid-column: 1 / -1;
+}
+
+.stats-note {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 时钟 */
+.clock-wrap {
+  padding: 16px 10px 18px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  text-align: center;
+  color: #fff;
+  background: #204456;
+}
+
+.clock-time {
+
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+  margin-top: 2px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.cal-today-fest {
+  max-width: 62%;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* 日历导航 */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cal-nav button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s var(--curve), color 0.3s var(--curve), border-color 0.3s var(--curve);
+}
+
+.cal-nav button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.cal-title {
+  flex: 1;
+  color: var(--deep-blue);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cal-today-btn {
+  width: auto !important;
+  margin-left: auto;
+  padding: 0 10px;
+  font-size: 12px !important;
+}
+
+/* 星期表头 + 日期格 */
+.cal-week,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-week span {
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cal-week span:nth-child(6),
+.cal-week span:nth-child(7) {
+  color: var(--accent);
+}
+
+.cal-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-height: 58px;
+  padding: 6px 4px 4px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--bg);
+  cursor: default;
+  transition: border-color 0.3s var(--curve), transform 0.3s var(--curve);
+}
+
+.cal-cell:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.cal-cell.dim {
+  opacity: 0.35;
+}
+
+.cal-day {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cal-lunar {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.cal-fest {
+  color: #c0392b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cal-cell.weekend .cal-day {
+  color: var(--accent);
+}
+
+.cal-cell.festival .cal-day {
+  color: #c0392b;
+}
+
+/* 今天：深蓝底反白，醒目但不刺眼 */
+.cal-cell.today {
+  background: var(--ink);
+  border-color: var(--deep-blue);
+  box-shadow: 0 4px 12px rgba(22, 50, 79, 0.25);
+}
+
+.cal-cell.today .cal-day,
+.cal-cell.today .cal-lunar,
+.cal-cell.today .cal-fest {
+  color: #fff;
+}
+
+/* 日历在手机端的紧凑适配（见下方响应式媒体查询） */
+@media (max-width: 860px) {
+  .site-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 毕业倒计时 + 每日语录 */
+.grad-count {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--deep-blue);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.grad-label {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 4px 0 10px;
+}
+
+.grad-time {
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* 两个入学时间小卡：博士入学 / 科大入学 */
+.grad-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.grad-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.grad-chip-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.grad-chip-value {
+  color: var(--deep-blue);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.grad-target {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grad-quote {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.grad-quote-label {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.grad-quote-text {
+  margin: 8px 0 6px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+  font-style: normal;
+  quotes: "“" "”" "‘" "’";
+}
+
+.grad-quote-text::before { content: open-quote; }
+.grad-quote-text::after { content: close-quote; }
+
+.grad-quote-src {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.grad-quote-btn {
+  margin-top: 12px;
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--deep-blue);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.3s var(--curve), color 0.3s var(--curve);
+}
+
+.grad-quote-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+html[data-theme="dark"] .grad-count {
+  color: var(--text);
+}
+
+html[data-theme="dark"] .grad-chip-value {
+  color: var(--text);
+}
+
+@media (max-width: 480px) {
+  .cal-cell {
+    min-height: 50px;
+    padding: 4px 2px;
+  }
+
+  .cal-fest {
+    white-space: normal;
+    font-size: 12px;
+  }
+
+  .cal-lunar {
+    font-size: 12px;
+  }
+
+  .site-card {
+    padding: 20px 16px 18px;
+  }
+
+  .stat-item {
+    padding: 12px 12px;
+  }
+}
+
+@media (max-width:620px) {
+  .ac-shelf-wrap {padding-top:48px}
+  .ac-nav {display:flex;top:0;transform:none;width:40px;height:40px}
+  .ac-nav-prev {left:0}
+  .ac-nav-next {right:0}
+  .ac-album {padding:12px}
+  .cal-cell {min-width:0}
+  .cal-fest {overflow-wrap:anywhere}
+  .site-card-head h3 {font-size:16px}
+}

@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="博士生个人学术主页：研究方向、论文成果、项目经历、获奖荣誉与联系方式。" />
-  <title>谭义个人主页</title>
-  <!-- 浏览器标签页图标（内联 SVG，无需图片文件） -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2316324f'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='36'%20fill='white'%20text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="谭义，中国科学技术大学化学与材料科学学院博士研究生。研究方向涵盖低维材料、界面化学与能源电催化。" />
+  <title>谭义 Yi Tan · 中国科学技术大学 | 无机化学</title>
+  <link rel="icon" href="assets/flight.svg" />
+  <link rel="preload" href="assets/bg/open-sea.webp" as="image" media="(aspect-ratio > 3/4)" />
+  <link rel="preload" href="assets/bg/open-sea-mobile.webp" as="image" media="(max-aspect-ratio: 3/4)" />
   <meta name="theme-color" content="#16324f" />
   <!-- 主题初始化：先于页面渲染应用亮/暗色，避免闪烁 -->
   <script>
@@ -23,2084 +24,21 @@
   </script>
   <!-- 社交分享预览（转发到微信/邮件时显示标题与摘要） -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="谭义个人主页" />
-  <meta property="og:description" content="中国科学技术大学化学与材料科学学院博士研究生，研究低维金属纳米材料、界面外延生长与电催化。" />
+  <meta property="og:title" content="谭义 Yi Tan · 中国科学技术大学 | 无机化学" />
+  <meta property="og:description" content="中国科学技术大学化学与材料科学学院博士研究生，研究方向涵盖低维材料、界面化学与能源电催化。" />
   <meta property="og:url" content="https://ustctanyi.github.io/academic-homepage/" />
-  <meta property="og:image" content="https://ustctanyi.github.io/academic-homepage/assets/hero.jpg" />
+  <meta property="og:image" content="https://ustctanyi.github.io/academic-homepage/assets/bg/open-sea.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!--
-    ============================================================
-    使用说明（重要，先读这里）
-    ------------------------------------------------------------
-    1. 全文搜索“【”即可找到所有需要替换的占位内容。
-    2. 头像：搜索“头像占位”，替换为 <img> 标签并填图片路径。
-    3. 头部风景图：搜索“hero-bg”附近的 background-image 链接。
-    4. 论文/项目/荣誉：每个条目都写了注释，直接改文字即可。
-    5. 联系方式：搜索“your.email / researchgate / orcid”替换为真实链接。
-    ============================================================
-  -->
-
-  <style>
-    /* ==========================================================
-       一、设计变量（想换配色只需改这里）
-       ========================================================== */
-    :root {
-      --deep-blue: #16324f;        /* 主色：深蓝（头部、页脚、标题） */
-      --deep-blue-2: #1e4466;      /* 深蓝的浅一档，用于渐变 */
-      --accent: #2f6db3;           /* 点缀色：亮蓝（链接、小标题） */
-      --bg: #f5f7fa;               /* 页面浅灰背景 */
-      --white: #ffffff;
-      --surface: #ffffff;          /* 卡片/面板背景（随主题切换） */
-      --nav-bg: rgba(255, 255, 255, 0.94);
-      --glass-bg: rgba(255, 255, 255, 0.88);
-      --panel-bg: rgba(255, 255, 255, 0.97);
-      --text: #2c3e50;             /* 正文深灰 */
-      --muted: #6b7a8c;            /* 次要文字 */
-      --line: #e3e9f0;             /* 分隔线 */
-      --radius: 12px;
-      --shadow: 0 6px 20px rgba(22, 50, 79, 0.08);
-      --nav-height: 64px;
-    }
-
-    /* 暗色主题：覆盖设计变量（跟随 html[data-theme]） */
-    html[data-theme="dark"] {
-      --bg: #0e1a29;
-      --surface: #17273c;
-      --nav-bg: rgba(14, 26, 41, 0.94);
-      --glass-bg: rgba(23, 39, 60, 0.86);
-      --panel-bg: rgba(23, 39, 60, 0.97);
-      --text: #dce8f5;
-      --muted: #93a7bd;
-      --line: #263c55;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    /* ==========================================================
-        二、基础重置与排版
-        ========================================================== */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;              /* 锚点平滑滚动 */
-      scroll-padding-top: calc(var(--nav-height) + 12px); /* 锚点避开吸顶导航 */
-    }
-
-    body {
-      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    a:hover {
-      color: var(--deep-blue);
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    section {
-      padding: 76px 0;
-    }
-
-    .section-alt {
-      background: var(--white);            /* 交替区块：浅灰 / 白色 */
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    /* 区块标题通用样式 */
-    .section-head {
-      margin-bottom: 40px;
-    }
-
-    .section-kicker {
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      color: var(--deep-blue);
-      position: relative;
-      padding-bottom: 12px;
-    }
-
-    .section-head h2::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 52px;
-      height: 3px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-
-    /* ==========================================================
-        沉浸式深色板块（首页同款感觉）：照片全幅显示 + 深蓝渐变
-        ========================================================== */
-    .section-photo {
-      background-size: cover;
-      background-position: center;
-    }
-
-    .section-forest {
-      background-image: linear-gradient(115deg, rgba(22, 50, 79, 0.72), rgba(22, 50, 79, 0.38)),
-        url("assets/bg/forest.jpg");
-    }
-
-    /* 深色板块上的标题改为白色 */
-    .section-dark .section-kicker {
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .section-dark .section-head h2 {
-      color: var(--white);
-    }
-
-    .section-dark .section-head h2::after {
-      background: rgba(255, 255, 255, 0.75);
-    }
-
-    /* 直接压在图片上的文字块：半透明白色毛玻璃（暗色下自动变深） */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 14px;
-      padding: 18px 22px;
-      box-shadow: 0 8px 24px rgba(22, 50, 79, 0.10);
-    }
-
-    html[data-theme="dark"] .glass-card {
-      border-color: rgba(255, 255, 255, 0.12);
-    }
-
-    /* ==========================================================
-        沉浸式章节：整幅风景照背景 + 左右交替白色面板（企业风格）
-        ========================================================== */
-    .chapter-stage {
-      position: relative;
-      min-height: 580px;
-      display: flex;
-      align-items: center;
-      padding: 96px 0;
-      background-size: cover;
-      background-position: center;
-    }
-
-    .chapter-stage--mist {
-      background-image: linear-gradient(115deg, rgba(22, 50, 79, 0.76), rgba(22, 50, 79, 0.30)),
-        url("assets/bg/mist.jpg");
-    }
-
-    .chapter-stage--lake {
-      background-image: linear-gradient(115deg, rgba(22, 50, 79, 0.76), rgba(22, 50, 79, 0.30)),
-        url("assets/bg/lake.jpg");
-    }
-
-    .chapter-stage--stars {
-      background-image: linear-gradient(115deg, rgba(22, 50, 79, 0.82), rgba(22, 50, 79, 0.36)),
-        url("assets/bg/stars.jpg");
-    }
-
-    .chapter-stage--sunrise {
-      background-image: linear-gradient(115deg, rgba(22, 50, 79, 0.76), rgba(22, 50, 79, 0.30)),
-        url("assets/bg/sunrise.jpg");
-    }
-
-    /* 悬浮在照片上的白色面板 */
-    .chapter-panel {
-      width: min(620px, 94vw);
-      background: var(--panel-bg);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.30);
-    }
-
-    /* 左右交替：偶数章节面板靠右 */
-    .panel-right .chapter-panel {
-      margin-left: auto;
-    }
-
-    /* 章节舞台：面板与另一侧的说明内容并排，填补桌面端空白 */
-    .chapter-stage .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 48px;
-    }
-
-    .stage-caption {
-      flex: 1;
-      min-width: 0;
-      color: var(--white);
-    }
-
-    .stage-caption .sc-num {
-      font-family: Georgia, serif;
-      font-size: 6rem;
-      line-height: 1;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.18);
-      letter-spacing: 3px;
-    }
-
-    .stage-caption .sc-title {
-      font-family: Georgia, "Songti SC", "SimSun", serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      margin: 10px 0 10px;
-    }
-
-    .stage-caption .sc-line {
-      font-size: 1rem;
-      line-height: 1.75;
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 380px;
-    }
-
-    .stage-caption .sc-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .stage-caption .sc-stats span {
-      padding: 5px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .chapter {
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-      margin: 0;
-    }
-
-    .chapter-head {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 26px 28px;
-      cursor: pointer;
-      list-style: none;
-      border-bottom: 1px solid var(--line);
-      transition: background 0.25s ease;
-      user-select: none;
-    }
-
-    .chapter-head::-webkit-details-marker {
-      display: none;
-    }
-
-    .chapter-head:hover {
-      background: rgba(47, 109, 179, 0.06);
-    }
-
-    .chapter-icon {
-      flex-shrink: 0;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: rgba(47, 109, 179, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s ease, background 0.3s ease;
-    }
-
-    .chapter-head:hover .chapter-icon {
-      transform: rotate(-8deg) scale(1.08);
-    }
-
-    .chapter-icon svg {
-      width: 26px;
-      height: 26px;
-      fill: var(--accent);
-    }
-
-    .chapter-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .chapter-kicker {
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .chapter-title {
-      font-family: Georgia, "Songti SC", "SimSun", serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--deep-blue);
-    }
-
-    .chapter-sub {
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .chapter-num {
-      margin-left: auto;
-      font-family: Georgia, serif;
-      font-size: 3rem;
-      font-weight: 700;
-      line-height: 1;
-      color: rgba(22, 50, 79, 0.12);
-      letter-spacing: 2px;
-    }
-
-    /* 展开按钮：+ 号旋转成 × 并点亮 */
-    .chapter-toggle {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      line-height: 1;
-      transition: transform 0.35s ease, background 0.3s ease, color 0.3s ease;
-    }
-
-    details[open] .chapter-toggle {
-      transform: rotate(135deg);
-      background: var(--accent);
-      color: var(--white);
-      border-color: var(--accent);
-    }
-
-    .chapter-body {
-      border-top: 1px solid var(--line);
-      padding: 26px;
-      animation: chapterIn 0.4s ease;
-    }
-
-    /* 展开后内容逐条浮现 */
-    details[open] .chapter-body > * {
-      animation: chapterIn 0.45s ease both;
-    }
-
-    details[open] .chapter-body > *:nth-child(2) { animation-delay: 0.06s; }
-    details[open] .chapter-body > *:nth-child(3) { animation-delay: 0.12s; }
-    details[open] .chapter-body > *:nth-child(4) { animation-delay: 0.18s; }
-    details[open] .chapter-body > *:nth-child(5) { animation-delay: 0.24s; }
-
-    @keyframes chapterIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: none; }
-    }
-
-    /* 教育经历：竖向时间线 */
-    .edu-timeline {
-      position: relative;
-      padding-left: 28px;
-      border-left: 2px solid var(--line);
-    }
-
-    .edu-timeline .edu-item {
-      position: relative;
-      display: block;
-      padding: 14px 0;
-      border-bottom: 1px dashed var(--line);
-    }
-
-    .edu-timeline .edu-item:last-child {
-      border-bottom: none;
-    }
-
-    .edu-timeline .edu-item::before {
-      content: "";
-      position: absolute;
-      left: -33px;
-      top: 22px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--white);
-      border: 3px solid var(--accent);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .edu-timeline .edu-item:hover::before {
-      transform: scale(1.35);
-      box-shadow: 0 0 0 5px rgba(47, 109, 179, 0.15);
-    }
-
-    /* 小屏幕上的章节与时间线适配 */
-    @media (max-width: 900px) {
-      .chapter-stage .container {
-        display: block;
-      }
-
-      .stage-caption {
-        display: none;          /* 手机/平板上隐藏空侧的说明，避免拥挤 */
-      }
-    }
-
-    @media (max-width: 700px) {
-      .chapter-stage {
-        min-height: 0;
-        padding: 64px 0;
-      }
-
-      .chapter-panel {
-        width: 92vw;
-      }
-
-      .panel-right .chapter-panel {
-        margin-left: 0;
-      }
-
-      .chapter-head {
-        flex-wrap: wrap;
-        gap: 12px;
-        padding: 18px;
-      }
-
-      .chapter-num {
-        display: none;
-      }
-
-      .chapter-body {
-        padding: 18px;
-      }
-
-      .edu-timeline {
-        padding-left: 22px;
-      }
-
-      .edu-timeline .edu-item::before {
-        left: -27px;
-      }
-    }
-
-    /* ==========================================================
-        三、顶部导航栏（吸顶 + 移动端汉堡菜单）
-        ========================================================== */
-    .topnav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      height: var(--nav-height);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    /* 左上角语言切换（中 / EN） */
-    .lang-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 5px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .lang-switch:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(47, 109, 179, 0.12);
-    }
-
-    .lang-switch .lang-zh,
-    .lang-switch .lang-en {
-      padding: 1px 5px;
-      border-radius: 7px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .lang-switch .lang-sep {
-      opacity: 0.4;
-    }
-
-    .lang-switch[data-lang="zh"] .lang-zh {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .lang-switch[data-lang="en"] .lang-en {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    /* 右侧操作区：主题切换 + 汉堡菜单 */
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .theme-wrap {
-      position: relative;
-    }
-
-    .theme-btn {
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: var(--surface);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .theme-btn:hover {
-      border-color: var(--accent);
-      transform: rotate(12deg);
-    }
-
-    .theme-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    .theme-menu {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 10px);
-      min-width: 158px;
-      padding: 6px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-      z-index: 130;
-    }
-
-    .theme-menu[hidden] {
-      display: none;
-    }
-
-    .theme-menu button {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 8px;
-      background: none;
-      color: var(--text);
-      font-size: 0.88rem;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .theme-menu button:hover {
-      background: rgba(47, 109, 179, 0.10);
-    }
-
-    .theme-menu button.active {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .theme-menu .tm-check {
-      margin-left: auto;
-      opacity: 0;
-    }
-
-    .theme-menu button.active .tm-check {
-      opacity: 1;
-    }
-
-    /* 暗色主题下的细节修正 */
-    html[data-theme="dark"] .chapter-head:hover {
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    /* 暗色主题下，原本的深蓝标题改为亮色文字保证可读性 */
-    html[data-theme="dark"] .section-head h2,
-    html[data-theme="dark"] .card h3,
-    html[data-theme="dark"] .chapter-title,
-    html[data-theme="dark"] .pub-title,
-    html[data-theme="dark"] .pub-meta strong,
-    html[data-theme="dark"] .project-item h4,
-    html[data-theme="dark"] .edu-degree,
-    html[data-theme="dark"] .contact-card h3,
-    html[data-theme="dark"] .ac-title {
-      color: var(--text);
-    }
-
-    html[data-theme="dark"] .chapter-num {
-      color: rgba(255, 255, 255, 0.14);
-    }
-
-    html[data-theme="dark"] .album-btn {
-      color: var(--text);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 6px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      display: block;
-      padding: 8px 14px;
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-      background: rgba(47, 109, 179, 0.08);
-    }
-
-    /* 汉堡按钮：桌面端隐藏，移动端显示 */
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 40px;
-      height: 40px;
-      padding: 8px;
-      background: none;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .nav-toggle span {
-      display: block;
-      height: 2px;
-      border-radius: 2px;
-      background: var(--deep-blue);
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    /* 汉堡按钮打开时的“X”形 */
-    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-toggle.open span:nth-child(2) { opacity: 0; }
-    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ==========================================================
-        四、头部 Hero（姓名 / 头衔 / 院校 / 头像占位 + 风景背景）
-        ========================================================== */
-    .hero {
-      position: relative;
-      color: var(--white);
-      text-align: center;
-      padding: 110px 24px 96px;
-      /* ▼【可替换】背景风景图：换成你喜欢的本地图片，例如 assets/hero.jpg */
-      background-image:
-        linear-gradient(160deg, rgba(22, 50, 79, 0.90), rgba(22, 50, 79, 0.78)),
-        url("assets/hero.jpg");
-      background-size: cover;
-      background-position: center 35%;
-    }
-
-    .hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    /* 头像：圆角方形，与 1:1 照片匹配，完整显示不裁切 */
-    .avatar {
-      position: relative;
-      width: 136px;
-      height: 136px;
-      margin: 0 auto 24px;
-      border-radius: 24px;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;                  /* 1:1 照片完整铺满 */
-      display: block;
-      border-radius: 20px;                /* 与圆角方框匹配，四角不被裁切 */
-    }
-
-    /* 头像外圈虚线装饰 */
-    .avatar::after {
-      content: "";
-      position: absolute;
-      inset: -9px;
-      border-radius: 32px;
-      border: 1px dashed rgba(255, 255, 255, 0.55);
-      pointer-events: none;
-    }
-
-    .hero h1 {
-      font-family: Georgia, "Songti SC", "SimSun", serif;
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
-
-    .hero-title {
-      font-size: 1.05rem;
-      letter-spacing: 1px;
-      opacity: 0.95;
-      margin-bottom: 6px;
-    }
-
-    .hero-affil {
-      font-size: 0.95rem;
-      opacity: 0.85;
-      margin-bottom: 20px;
-    }
-
-    /* 研究方向关键词小标签 */
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 18px 0 28px;
-    }
-
-    .hero-tags span {
-      padding: 5px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 999px;
-      font-size: 0.9rem;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    /* 自由风格的一句话：可换成你喜欢的话 */
-    .hero-quote {
-      font-style: italic;
-      font-size: 0.98rem;
-      opacity: 0.92;
-      margin-top: 6px;
-    }
-
-    /* ==========================================================
-        五、研究方向
-        ========================================================== */
-    .research-intro {
-      max-width: 760px;
-      margin-bottom: 18px;
-      color: var(--text);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px 24px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);          /* 轻微上浮，仅此而已 */
-      box-shadow: var(--shadow);
-    }
-
-    .card h3 {
-      color: var(--deep-blue);
-      margin-bottom: 10px;
-      font-size: 1.05rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    /* ==========================================================
-        教育经历（默认折叠，点击标题展开）
-        ========================================================== */
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .edu-card summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 20px 24px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--deep-blue);
-      list-style: none;                 /* 去掉浏览器默认三角箭头 */
-      user-select: none;
-    }
-
-    /* Safari / Chrome 去掉 summary 默认三角箭头 */
-    .edu-card summary::-webkit-details-marker {
-      display: none;
-    }
-
-    /* 右侧的“+/-”圆形按钮 */
-    .edu-card summary::after {
-      content: "+";
-      flex-shrink: 0;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(47, 109, 179, 0.1);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      line-height: 1;
-      transition: transform 0.2s ease;
-    }
-
-    .edu-card[open] summary::after {
-      content: "−";
-      transform: rotate(180deg);
-    }
-
-    .edu-body {
-      border-top: 1px solid var(--line);
-      padding: 6px 24px 10px;
-    }
-
-    .edu-item {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 16px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .edu-item:last-child {
-      border-bottom: none;
-    }
-
-    .edu-year {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .edu-degree {
-      font-weight: 600;
-      color: var(--deep-blue);
-      margin-bottom: 2px;
-    }
-
-    .edu-school {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* 手机上教育经历条目改为上下堆叠 */
-    @media (max-width: 700px) {
-      .edu-item {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
-    }
-
-    /* ==========================================================
-        相册（圆形循环轮播模式，默认折叠；复用 .edu-card 折叠样式）
-        每个相册文件夹 = 一个可左右循环拖动的轮播，无需点进相册
-        ========================================================== */
-    .album-mode {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-    }
-
-    /* 相册书架：13 本相册横向排列，左右滑动 */
-    .ac-shelf-wrap {
-      position: relative;
-    }
-
-    .ac-shelf {
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      padding: 4px 2px 14px;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;               /* 隐藏滚动条，保持干净 */
-    }
-
-    .ac-shelf::-webkit-scrollbar {
-      display: none;
-    }
-
-    .ac-album {
-      flex: 0 0 100%;                      /* 每屏一本相册 */
-      width: 100%;
-      scroll-snap-align: start;
-      display: flex;
-      flex-direction: column;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .ac-head {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 12px;
-    }
-
-    .ac-title {
-      color: var(--deep-blue);
-      font-size: 1.08rem;
-      font-weight: 600;
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .ac-count {
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 400;
-    }
-
-    .ac-desc {
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.7;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;               /* 默认两行截断，点击展开 */
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .ac-desc.expanded {
-      display: block;
-      -webkit-line-clamp: unset;
-    }
-
-    .ac-desc p { margin: 0.2em 0; }
-    .ac-desc ul { margin: 0.2em 0 0.2em; padding-left: 1.25em; }
-    .ac-desc li { margin-bottom: 0.1em; }
-
-    .ac-desc-toggle {
-      align-self: flex-start;
-      margin-top: 4px;
-      font-size: 0.76rem;
-      color: var(--accent);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .ac-desc-toggle:hover {
-      text-decoration: underline;
-    }
-
-    /* 书架左右箭头 */
-    .ac-nav {
-      position: absolute;
-      top: 42%;
-      transform: translateY(-50%);
-      z-index: 5;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--glass-bg);
-      color: var(--deep-blue);
-      font-size: 1.35rem;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow);
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .ac-nav:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .ac-nav-prev { left: -8px; }
-    .ac-nav-next { right: -8px; }
-
-    /* 轮播舞台：一个相册一个 */
-    .ac-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      margin: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      user-select: none;
-      touch-action: pan-y;
-      cursor: grab;
-    }
-
-    .ac-track {
-      position: absolute;
-      inset: 0;
-      will-change: transform;
-    }
-
-    .ac-track.anim {
-      transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
-
-    .ac-panel {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ac-panel-prev { transform: translateX(-100%); }
-    .ac-panel-next { transform: translateX(100%); }
-
-    .ac-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      cursor: zoom-in;
-    }
-
-    .ac-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 3;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--glass-bg);
-      color: var(--deep-blue);
-      font-size: 1.25rem;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.92;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .ac-arrow:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .ac-arrow-prev { left: 10px; }
-    .ac-arrow-next { right: 10px; }
-
-    html[data-theme="dark"] .ac-title,
-    html[data-theme="dark"] .ac-arrow,
-    html[data-theme="dark"] .ac-nav {
-      color: var(--text);
-    }
-
-    @media (max-width: 620px) {
-      .ac-nav {
-        display: none;                      /* 手机上直接滑动书架 */
-      }
-
-      .ac-arrow {
-        width: 32px;
-        height: 32px;
-        font-size: 1.05rem;
-      }
-    }
-
-    /* 大图查看（lightbox） */
-    .album-lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(10, 20, 35, 0.92);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 40px 20px;
-    }
-
-    .album-lightbox[hidden] {
-      display: none !important;
-    }
-
-    .album-lightbox img {
-      max-width: min(92vw, 1100px);
-      max-height: 82vh;
-      border-radius: 8px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    .album-lightbox .lightbox-caption {
-      color: rgba(255, 255, 255, 0.9);
-      margin-top: 12px;
-      font-size: 0.9rem;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 18px;
-      right: 22px;
-      width: 40px;
-      height: 40px;
-      border: none;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.15);
-      color: var(--white);
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .lightbox-close:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
-
-    /* 回到顶部按钮 */
-    .back-to-top {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 90;
-      width: 44px;
-      height: 44px;
-      border: none;
-      border-radius: 50%;
-      background: var(--deep-blue);
-      color: var(--white);
-      font-size: 18px;
-      cursor: pointer;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
-      box-shadow: 0 6px 18px rgba(22, 50, 79, 0.3);
-    }
-
-    .back-to-top.show {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .back-to-top:hover {
-      transform: translateY(-2px);
-    }
-
-    /* 左下角访问计数（不显眼的小药丸，仅正式域名显示有效数字） */
-    .site-visits {
-      position: fixed;
-      left: 14px;
-      bottom: 14px;
-      z-index: 80;
-      margin: 0;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.75rem;
-      box-shadow: 0 2px 10px rgba(22, 50, 79, 0.08);
-      backdrop-filter: blur(4px);
-    }
-
-    /* ==========================================================
-        六、论文成果（已发表 / 在投）
-        ========================================================== */
-    .pub-group {
-      margin-bottom: 44px;
-    }
-
-    .pub-group h3 {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--deep-blue);
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .pub-group h3::before {
-      content: "";
-      width: 4px;
-      height: 18px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-
-    .pub-sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-    }
-
-    .pub-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .pub-item {
-      display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 18px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .pub-year {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding-top: 2px;
-    }
-
-    .pub-title {
-      font-weight: 600;
-      color: var(--deep-blue);
-      margin-bottom: 4px;
-    }
-
-    .pub-meta {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 4px;
-    }
-
-    /* 自己名字高亮 */
-    .pub-meta strong {
-      color: var(--deep-blue);
-    }
-
-    .pub-doi {
-      font-size: 0.85rem;
-      color: var(--accent);
-      border-bottom: 1px dashed transparent;
-    }
-
-    .pub-doi:hover {
-      border-bottom-color: var(--accent);
-    }
-
-    /* ==========================================================
-        七、项目经历（科研项目 / 助教经历）
-        ========================================================== */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-    }
-
-    .project-item {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .project-item:last-child {
-      border-bottom: none;
-    }
-
-    .project-item .proj-role {
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .project-item h4 {
-      color: var(--deep-blue);
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-    }
-
-    .project-item p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* ==========================================================
-        八、获奖荣誉
-        ========================================================== */
-    .honor-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .honor-item {
-      display: grid;
-      grid-template-columns: 84px 1fr auto;
-      align-items: center;
-      gap: 18px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .honor-year {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .honor-name {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .honor-level {
-      font-size: 0.78rem;
-      color: var(--deep-blue);
-      background: rgba(22, 50, 79, 0.08);
-      padding: 3px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* ==========================================================
-        九、联系方式
-        ========================================================== */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      text-align: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .contact-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-
-    .contact-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: rgba(47, 109, 179, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .contact-icon svg {
-      width: 24px;
-      height: 24px;
-      fill: var(--accent);
-    }
-
-    .contact-card h3 {
-      color: var(--deep-blue);
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
-
-    .contact-card p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-    }
-
-    .contact-card a {
-      word-break: break-all;
-      font-size: 0.92rem;
-    }
-
-    /* ==========================================================
-        九·五、站点统计 + 日历时钟板块
-        （统计卡：累计/今日访问、访客、运行时间、动态标记；
-          日历卡：实时时钟 + 农历节日日历）
-        ========================================================== */
-    .site-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr 1.25fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .site-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      padding: 26px 26px 24px;
-      overflow: hidden;
-    }
-
-    /* 卡片顶部点缀色条，呼应“板块”感 */
-    .site-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent), rgba(47, 109, 179, 0));
-    }
-
-    .site-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .site-card-head h3 {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--deep-blue);
-      font-size: 1.18rem;
-    }
-
-    .site-card-head h3::before {
-      content: "";
-      width: 4px;
-      height: 18px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-
-    /* 动态标记：呼吸灯圆点 + “实时”字样 */
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      white-space: nowrap;
-      color: #0d7a4f;
-      background: rgba(29, 178, 106, 0.12);
-      border: 1px solid rgba(29, 178, 106, 0.35);
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #1db26a;
-      animation: livePulse 1.6s ease-in-out infinite;
-    }
-
-    @keyframes livePulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(29, 178, 106, 0.55);
-        opacity: 1;
-      }
-      50% {
-        box-shadow: 0 0 0 6px rgba(29, 178, 106, 0);
-        opacity: 0.65;
-      }
-    }
-
-    html[data-theme="dark"] .live-badge {
-      color: #6fe3ab;
-      background: rgba(29, 178, 106, 0.16);
-      border-color: rgba(29, 178, 106, 0.45);
-    }
-
-    /* 统计格子 */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 18px 18px 16px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .stat-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(22, 50, 79, 0.08);
-    }
-
-    .stat-value {
-      color: var(--deep-blue);
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.2;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-value.small {
-      font-size: 1.25rem;
-      font-weight: 600;
-      word-break: break-all;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .stat-runtime {
-      grid-column: 1 / -1;
-    }
-
-    .stats-note {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    /* 时钟 */
-    .clock-wrap {
-      padding: 16px 10px 18px;
-      margin-bottom: 20px;
-      border-radius: 14px;
-      text-align: center;
-      color: #fff;
-      background: linear-gradient(135deg, var(--deep-blue), var(--deep-blue-2));
-    }
-
-    .clock-time {
-      font-family: "Consolas", "Menlo", monospace;
-      font-size: clamp(1.9rem, 4vw, 2.6rem);
-      font-weight: 700;
-      letter-spacing: 2px;
-      line-height: 1.25;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .clock-date {
-      margin-top: 2px;
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-
-    .cal-today-fest {
-      max-width: 62%;
-      color: var(--muted);
-      font-size: 0.78rem;
-      line-height: 1.4;
-      text-align: right;
-    }
-
-    /* 日历导航 */
-    .cal-nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .cal-nav button {
-      width: 30px;
-      height: 30px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .cal-nav button:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .cal-title {
-      flex: 1;
-      color: var(--deep-blue);
-      font-size: 1rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .cal-today-btn {
-      width: auto !important;
-      margin-left: auto;
-      padding: 0 10px;
-      font-size: 0.78rem !important;
-    }
-
-    /* 星期表头 + 日期格 */
-    .cal-week,
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
-
-    .cal-week span {
-      padding: 4px 0;
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    .cal-week span:nth-child(6),
-    .cal-week span:nth-child(7) {
-      color: var(--accent);
-    }
-
-    .cal-cell {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-      min-height: 58px;
-      padding: 6px 4px 4px;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      background: var(--bg);
-      cursor: default;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .cal-cell:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .cal-cell.dim {
-      opacity: 0.35;
-    }
-
-    .cal-day {
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.2;
-    }
-
-    .cal-lunar {
-      color: var(--muted);
-      font-size: 0.66rem;
-      line-height: 1.2;
-      text-align: center;
-    }
-
-    .cal-fest {
-      color: #c0392b;
-      font-size: 0.6rem;
-      font-weight: 600;
-      line-height: 1.1;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .cal-cell.weekend .cal-day {
-      color: var(--accent);
-    }
-
-    .cal-cell.festival .cal-day {
-      color: #c0392b;
-    }
-
-    /* 今天：深蓝底反白，醒目但不刺眼 */
-    .cal-cell.today {
-      background: var(--deep-blue);
-      border-color: var(--deep-blue);
-      box-shadow: 0 4px 12px rgba(22, 50, 79, 0.25);
-    }
-
-    .cal-cell.today .cal-day,
-    .cal-cell.today .cal-lunar,
-    .cal-cell.today .cal-fest {
-      color: #fff;
-    }
-
-    /* 日历在手机端的紧凑适配（见下方响应式媒体查询） */
-    @media (max-width: 860px) {
-      .site-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* 毕业倒计时 + 每日语录 */
-    .grad-count {
-      font-size: 2.7rem;
-      font-weight: 700;
-      color: var(--deep-blue);
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .grad-label {
-      color: var(--muted);
-      font-size: 1rem;
-      margin: 4px 0 10px;
-    }
-
-    .grad-time {
-      color: var(--accent);
-      font-size: 1.2rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
-    }
-
-    /* 两个入学时间小卡：博士入学 / 科大入学 */
-    .grad-chips {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .grad-chip {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      padding: 12px 14px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-
-    .grad-chip-label {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .grad-chip-value {
-      color: var(--deep-blue);
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.45;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .grad-target {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .grad-quote {
-      margin-top: 18px;
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-    }
-
-    .grad-quote-label {
-      color: var(--accent);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .grad-quote-text {
-      margin: 8px 0 6px;
-      font-size: 1rem;
-      line-height: 1.75;
-      color: var(--text);
-      font-style: italic;
-      quotes: "“" "”" "‘" "’";
-    }
-
-    .grad-quote-text::before { content: open-quote; }
-    .grad-quote-text::after { content: close-quote; }
-
-    .grad-quote-src {
-      display: block;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .grad-quote-btn {
-      margin-top: 12px;
-      padding: 5px 14px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--deep-blue);
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .grad-quote-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    html[data-theme="dark"] .grad-count {
-      color: var(--text);
-    }
-
-    html[data-theme="dark"] .grad-chip-value {
-      color: var(--text);
-    }
-
-    @media (max-width: 480px) {
-      .cal-cell {
-        min-height: 50px;
-        padding: 4px 2px;
-      }
-
-      .cal-fest {
-        white-space: normal;
-        font-size: 0.55rem;
-      }
-
-      .cal-lunar {
-        font-size: 0.6rem;
-      }
-
-      .site-card {
-        padding: 20px 16px 18px;
-      }
-
-      .stat-item {
-        padding: 12px 12px;
-      }
-    }
-
-    /* ==========================================================
-        十、页脚
-        ========================================================== */
-    .site-footer {
-      background: var(--deep-blue);
-      color: rgba(255, 255, 255, 0.78);
-      text-align: center;
-      padding: 30px 24px;
-      font-size: 0.88rem;
-    }
-
-    .site-footer a {
-      color: rgba(255, 255, 255, 0.9);
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
-    }
-
-    .site-footer .footer-note {
-      margin-top: 6px;
-      font-size: 0.8rem;
-      opacity: 0.7;
-    }
-
-    /* ==========================================================
-        十一、响应式适配（平板 / 手机）
-        ========================================================== */
-    @media (max-width: 860px) {
-      .two-col {
-        grid-template-columns: 1fr;          /* 项目经历改为单列 */
-      }
-
-      .hero {
-        padding: 84px 20px 72px;
-      }
-    }
-
-    @media (max-width: 700px) {
-      /* 导航折叠为汉堡菜单 */
-      .nav-toggle {
-        display: flex;
-      }
-
-      .nav-links {
-        position: absolute;
-        top: var(--nav-height);
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        gap: 0;
-        background: var(--surface);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 12px 24px rgba(22, 50, 79, 0.08);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.25s ease;
-      }
-
-      .nav-links.open {
-        max-height: 340px;
-      }
-
-      .nav-links a {
-        padding: 14px 24px;
-        border-radius: 0;
-        border-top: 1px solid var(--line);
-      }
-
-      section {
-        padding: 56px 0;
-      }
-
-      /* 论文条目在手机上精简为标题 + 信息堆叠 */
-      .pub-item {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      .honor-item {
-        grid-template-columns: 1fr;
-        gap: 4px;
-        padding: 16px 0;
-      }
-
-      .honor-level {
-        justify-self: start;
-        margin-top: 4px;
-      }
-    }
-
-    /* 电脑端：章节面板整体放大，避免文字相对背景显得过小 */
-    @media (min-width: 901px) {
-      .chapter-panel {
-        width: min(700px, 92vw);
-      }
-
-      .chapter-stage {
-        min-height: 640px;
-      }
-
-      .chapter-head {
-        gap: 22px;
-        padding: 32px 36px;
-      }
-
-      .chapter-icon {
-        width: 64px;
-        height: 64px;
-      }
-
-      .chapter-icon svg {
-        width: 30px;
-        height: 30px;
-      }
-
-      .chapter-kicker {
-        font-size: 0.88rem;
-      }
-
-      .chapter-title {
-        font-size: 1.9rem;
-      }
-
-      .chapter-sub {
-        font-size: 0.98rem;
-      }
-
-      .chapter-num {
-        font-size: 3.8rem;
-      }
-
-      .chapter-toggle {
-        width: 44px;
-        height: 44px;
-        font-size: 22px;
-      }
-
-      .chapter-body {
-        padding: 34px 36px;
-      }
-
-      /* 面板内正文同步放大 */
-      .chapter-body .pub-title { font-size: 1.14rem; }
-      .chapter-body .pub-meta { font-size: 1rem; }
-      .chapter-body .pub-doi { font-size: 0.96rem; }
-      .chapter-body .pub-year { font-size: 1.05rem; }
-      .chapter-body .edu-year { font-size: 1.05rem; }
-      .chapter-body .edu-degree { font-size: 1.18rem; }
-      .chapter-body .edu-school { font-size: 1.02rem; }
-      .chapter-body .edu-timeline .edu-item { padding: 18px 0; }
-      .chapter-body .proj-role { font-size: 0.98rem; }
-      .chapter-body .project-item h4 { font-size: 1.18rem; }
-      .chapter-body .project-item p { font-size: 1.02rem; }
-      .chapter-body .honor-name { font-size: 1.14rem; }
-      .chapter-body .honor-year { font-size: 1.05rem; }
-      .chapter-body .honor-level { font-size: 0.92rem; }
-      .chapter-body .honor-item { padding: 20px 0; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/home.css" />
+  <link rel="stylesheet" href="assets/widgets.css" />
 </head>
-
 <body>
-
-  <!-- ======================================================
-       导航栏：页面锚点与移动端菜单
-       ====================================================== -->
-  <nav class="topnav">
-    <!-- 左上角语言切换：点击在 中文 / English 之间切换 -->
-    <button type="button" class="lang-switch" id="langSwitch" data-lang="zh" aria-label="切换语言 / Switch language">
-      <span class="lang-zh">中</span><span class="lang-sep">/</span><span class="lang-en">EN</span>
-    </button>
-
+  <a class="skip" href="#research" data-i18n="skip">跳至正文</a>
+  <nav class="topnav" aria-label="主导航">
+    <a class="brand" href="#home" aria-label="谭义 Yi Tan">
+      <svg aria-hidden="true" viewBox="0 0 54 32"><path d="M2 11Q15 8 25 23Q32 7 52 4Q35 10 27 28L24 28Q16 15 2 11Z" fill="currentColor"/><circle cx="23" cy="7" r="3.5" fill="currentColor"/></svg>YI TAN
+    </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#home" data-i18n="nav.home">首页</a></li>
       <li><a href="#research" data-i18n="nav.research">研究方向</a></li>
@@ -2113,6 +51,9 @@
     </ul>
 
     <div class="nav-actions">
+      <button type="button" class="lang-switch caption-3" id="langSwitch" data-lang="zh" aria-label="切换语言 / Switch language">
+        <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg><span class="lang-zh">中</span><span class="lang-en">EN</span>
+      </button>
       <!-- 主题控制：亮色 / 暗色 / 跟随系统 -->
       <div class="theme-wrap">
         <button type="button" class="theme-btn" id="themeBtn" aria-label="切换主题">
@@ -2133,37 +74,46 @@
         </div>
       </div>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+      <button class="nav-toggle" id="navToggle" aria-controls="navLinks" type="button" aria-label="打开菜单" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- ======================================================
-       一、头部：姓名 / 头衔 / 院校 / 研究方向 / 头像占位
-       ====================================================== -->
   <header class="hero" id="home">
+    <span class="view-anchor" aria-hidden="true"></span>
+    <div class="landscapes" aria-hidden="true">
+      <picture class="scene selected">
+        <source media="(max-aspect-ratio: 3/4)" srcset="assets/bg/open-sea-mobile.webp" />
+        <img fetchpriority="high" src="assets/bg/open-sea.webp" alt="" />
+      </picture>
+      <picture class="scene"><img fetchpriority="low" src="assets/bg/meadow.webp" alt="" /></picture>
+      <picture class="scene"><img fetchpriority="low" src="assets/bg/dawn.webp" alt="" /></picture>
+      <canvas id="air"></canvas>
+    </div>
     <div class="hero-inner">
-
-      <!-- 头像：把新照片放到 assets/avatar.jpg（或 .jpeg/.png）即可替换 -->
-      <div class="avatar">
-        <img src="assets/avatar.jpeg" alt="谭义的照片" />
+      <p class="eyebrow title-4" data-i18n="hero.title">无机化学博士研究生</p>
+      <h1><span class="name" lang="zh-CN">谭义</span><span class="roman" lang="en">Yi Tan</span></h1>
+      <p class="hero-affil title-1" data-i18n="hero.affil">中国科学技术大学 · 化学与材料科学学院</p>
+      <p class="hero-focus body-3" data-i18n="hero.focus">低维材料　·　界面化学　·　能源电催化</p>
+      <a class="explore button-md" href="#research"><span data-i18n="explore">探索研究方向</span><svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a>
+    </div>
+    <div class="hero-foot">
+      <button class="view-mode title-4" id="viewMode" aria-pressed="false">
+        <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48V88a8,8,0,0,1-16,0V56H168a8,8,0,0,1,0-16h40A8,8,0,0,1,216,48ZM88,200H56V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H88a8,8,0,0,0,0-16Zm120-40a8,8,0,0,0-8,8v32H168a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,208,160ZM88,40H48a8,8,0,0,0-8,8V88a8,8,0,0,0,16,0V56H88a8,8,0,0,0,0-16Z"/></svg><svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M152,96V48a8,8,0,0,1,16,0V88h40a8,8,0,0,1,0,16H160A8,8,0,0,1,152,96ZM96,152H48a8,8,0,0,0,0,16H88v40a8,8,0,0,0,16,0V160A8,8,0,0,0,96,152Zm112,0H160a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V168h40a8,8,0,0,0,0-16ZM96,40a8,8,0,0,0-8,8V88H48a8,8,0,0,0,0,16H96a8,8,0,0,0,8-8V48A8,8,0,0,0,96,40Z"/></svg>
+        <span data-i18n="view">只看风景</span>
+      </button>
+      <div class="gallery-controls">
+        <div class="scene-caption title-4" aria-live="off" aria-atomic="true">
+          <span id="sceneName" data-i18n="scene.0">向海而行</span>
+          <span class="counter caption-3"><span id="sceneNo">01</span><span class="meter"></span>03</span>
+        </div>
+        <button id="prevScene" aria-label="上一幅风景"><svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg></button>
+        <button id="playScene" aria-label="暂停动态风景">
+          <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg><svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+        </button>
+        <button id="nextScene" aria-label="下一幅风景"><svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
       </div>
-
-      <h1>谭义</h1>
-      <p class="hero-title" data-i18n="hero.title">博士研究生</p>
-      <p class="hero-affil" data-i18n="hero.affil">化学与材料科学学院 · 中国科学技术大学</p>
-
-      <!-- 研究方向关键词：按需增删 -->
-      <div class="hero-tags">
-        <span data-i18n="hero.tag1">低维金属纳米材料</span>
-        <span data-i18n="hero.tag2">界面外延生长</span>
-        <span data-i18n="hero.tag3">能源小分子转化</span>
-        <span data-i18n="hero.tag4">精细结构表征</span>
-      </div>
-
-      <!-- 自由风格的一句话，可自由替换 -->
-      <p class="hero-quote" data-i18n="hero.quote">科研如登山——目标清晰，路径自由。</p>
     </div>
   </header>
 
@@ -2172,69 +122,69 @@
     <!-- ======================================================
          二、研究方向
          ====================================================== -->
-    <section id="research" class="section-photo section-forest section-dark">
+    <section id="research" tabindex="-1">
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">Research</p>
           <h2 data-i18n="research.title">研究方向</h2>
         </div>
 
-        <!-- ▼【可替换】研究领域总体介绍 -->
-        <p class="research-intro glass-card" data-i18n="research.p1">
-          化学反应的极限，往往不是热力学，而是动力学——催化剂，正是打破这一极限的钥匙。研究以低维贵金属基纳米材料为核心，
-          追问一个根本性的科学问题：能否在原子尺度上精确设计催化活性位点，让能源小分子被高效活化，并沿着我们设定的路径精准转化？
-        </p>
-        <p class="research-intro glass-card" data-i18n="research.p2">
-          我始终相信，催化性能并非偶然，而是由原子尺度的结构决定的。围绕这一信念，致力于建立从材料设计、结构表征到性能验证的完整研究路径：
-          以界面外延生长为手段，在异质界面上构筑晶格匹配的纳米结构；以表界面限域合成开辟新范式，将金属-非金属键合引入贵金属体系，
-          发展二维金属间化合物等新型低维材料平台；并结合原位与多尺度表征，在真实反应条件下追踪结构与电子态的演化，让机理与性能相互印证。
-        </p>
-        <p class="research-intro glass-card" data-i18n="research.p3">
-          研究的意义，在于让分子尺度的洞察转化为真实世界的变革——更高效的能量转化、更清洁的化学过程、更可持续的未来。
-          我的目标，是让每一颗经过设计的活性位点，都能在真实器件中兑现其潜力。
-        </p>
-
-        <div class="card-grid">
-          <!-- 卡片 1：按需增删复制 -->
-          <article class="card">
-            <h3 data-i18n="research.c1t">低维金属纳米材料可控合成</h3>
-            <p data-i18n="research.c1d">结构决定性能，合成决定结构。通过界面外延生长与表界面限域合成，在原子尺度上“雕刻”低维贵金属基材料，为活性位点的精准构筑提供新平台。</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="research.c2t">多尺度精细结构表征</h3>
-            <p data-i18n="research.c2d">看见，才能理解。综合 TEM/HRTEM、HAADF-STEM、XRD、XPS、XAFS 与同步辐射原位技术，在真实反应条件下追踪结构与电子态的演化，为催化机理提供原子级证据。</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="research.c3t">电催化与能源小分子转化</h3>
-            <p data-i18n="research.c3d">从活性位点到反应机理。聚焦氢气、氧气、二氧化碳等能源小分子的活化与选择性转化，打通材料设计到性能验证的完整链条，让原子尺度的设计兑现为宏观性能。</p>
-          </article>
+        <div class="research-list">
+          <h3>
+            <button type="button" class="topic" aria-pressed="true" aria-controls="structure">
+              <span class="topic-index caption-3" aria-hidden="true">01</span>
+              <span class="topic-text">
+                <span class="topic-name" data-i18n="research.c1t">低维材料与界面工程</span>
+                <span class="topic-note title-4" data-i18n="research.c1d">界面外延生长与限域合成</span>
+              </span>
+            </button>
+          </h3>
+          <h3>
+            <button type="button" class="topic" aria-pressed="false" aria-controls="structure">
+              <span class="topic-index caption-3" aria-hidden="true">02</span>
+              <span class="topic-text">
+                <span class="topic-name" data-i18n="research.c2t">局域配位与电子结构</span>
+                <span class="topic-note title-4" data-i18n="research.c2d">活性位点的原位表征与动态演化</span>
+              </span>
+            </button>
+          </h3>
+          <h3>
+            <button type="button" class="topic" aria-pressed="false" aria-controls="structure">
+              <span class="topic-index caption-3" aria-hidden="true">03</span>
+              <span class="topic-text">
+                <span class="topic-name" data-i18n="research.c3t">分子活化与反应路径</span>
+                <span class="topic-note title-4" data-i18n="research.c3d">氢气、氧气与二氧化碳的电催化转化</span>
+              </span>
+            </button>
+          </h3>
         </div>
-
+        <figure class="structure" id="structure">
+          <canvas id="lattice" tabindex="0" role="img"></canvas>
+          <figcaption class="caption-4" data-i18n="research.art">概念示意 · 拖动旋转</figcaption>
+          <button id="toggleStructure" type="button" aria-label="暂停示意动画">
+          <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg><svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+        </button>
+        </figure>
       </div>
     </section>
 
     <!-- ======================================================
-         三~六、创意折叠章节：2×2 网格（教育/论文/项目/荣誉）
+         寄语与四个可展开的学术章节（教育/论文/项目/荣誉）
          ====================================================== -->
-    <section id="education" class="chapter-stage chapter-stage--mist">
+    <aside class="statement">
+      <p class="heading-2" data-i18n="hero.quote">在原子与星辰之间，<br>留一片旷野。</p>
+    </aside>
+
+    <section id="education" class="chapter-stage">
       <div class="container">
-        <div class="chapter-panel">
         <!-- 创意折叠章节：点击标题展开时间线 -->
         <details class="chapter">
           <summary class="chapter-head">
-            <span class="chapter-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-1 12.6L3.7 9.9 11 6.1l7.3 3.8L11 15.6z"/>
-                <path d="M5 12.2V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.8l-7 3.8-7-3.8z"/>
-              </svg>
-            </span>
             <span class="chapter-text">
               <span class="chapter-kicker">Education</span>
               <span class="chapter-title" data-i18n="education.title">教育经历</span>
-              <span class="chapter-sub" data-i18n="education.sub">点击展开求学时间线</span>
             </span>
+            <span data-i18n="education.stageStats">材料化学 · 无机化学</span>
             <span class="chapter-num">01</span>
             <span class="chapter-toggle" aria-hidden="true">＋</span>
           </summary>
@@ -2269,43 +219,22 @@
             </div>
           </div>
         </details>
-        </div>
-        <!-- 面板另一侧的说明内容（桌面端显示） -->
-        <div class="stage-caption">
-          <div class="sc-num">01</div>
-          <div class="sc-title" data-i18n="education.stageTitle">教育经历</div>
-          <p class="sc-line" data-i18n="education.stageLine">从材料化学出发，一路走向无机化学的前沿。</p>
-          <div class="sc-stats"><span data-i18n="education.stageStats">博士 · 硕士 · 学士</span></div>
-        </div>
       </div>
     </section>
 
     <!-- ======================================================
          四、论文成果：已发表 / 在投
          ====================================================== -->
-    <section id="publications" class="chapter-stage chapter-stage--lake panel-right">
+    <section id="publications" class="chapter-stage">
       <div class="container">
-        <!-- 面板另一侧的说明内容（桌面端显示） -->
-        <div class="stage-caption">
-          <div class="sc-num">02</div>
-          <div class="sc-title" data-i18n="publications.stageTitle">论文成果</div>
-          <p class="sc-line" data-i18n="publications.stageLine">把每一个科学问题，写进经受同行评审的篇章。</p>
-          <div class="sc-stats"><span data-i18n="publications.stageStats">已发表 3 · 在投 2 · 专利 3</span></div>
-        </div>
-        <div class="chapter-panel">
         <!-- 创意折叠章节：默认收起，点击展开 -->
         <details class="chapter">
           <summary class="chapter-head">
-            <span class="chapter-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-1 12h-6v-2h6v2zm0-4h-6V9h6v2z"/>
-              </svg>
-            </span>
             <span class="chapter-text">
               <span class="chapter-kicker">Publications</span>
               <span class="chapter-title" data-i18n="publications.title">论文成果</span>
-              <span class="chapter-sub" data-i18n="publications.sub">已发表 · 在投 · 专利</span>
             </span>
+            <span data-i18n="publications.stageStats">已发表 3 篇 · 在投 2 篇 · 专利 3 项</span>
             <span class="chapter-num">02</span>
             <span class="chapter-toggle" aria-hidden="true">＋</span>
           </summary>
@@ -2419,29 +348,22 @@
         </div>
           </div>
         </details>
-        </div>
       </div>
     </section>
 
     <!-- ======================================================
          五、项目经历：科研项目 / 助教经历
          ====================================================== -->
-    <section id="projects" class="chapter-stage chapter-stage--stars">
+    <section id="projects" class="chapter-stage">
       <div class="container">
-        <div class="chapter-panel">
         <!-- 创意折叠章节：点击展开 -->
         <details class="chapter">
           <summary class="chapter-head">
-            <span class="chapter-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M2 21h20L14 4l-4 8-2-3-6 12z"/>
-              </svg>
-            </span>
             <span class="chapter-text">
               <span class="chapter-kicker">Experience</span>
               <span class="chapter-title" data-i18n="projects.title">项目经历</span>
-              <span class="chapter-sub" data-i18n="projects.sub">科研项目 · 助教经历</span>
             </span>
+            <span data-i18n="projects.stageStats">科研项目与课程助教</span>
             <span class="chapter-num">03</span>
             <span class="chapter-toggle" aria-hidden="true">＋</span>
           </summary>
@@ -2454,8 +376,8 @@
 
             <article class="project-item">
               <p class="proj-role" data-i18n="projects.p1role">中国科学技术大学青年创新基金 · 项目成员 · 2027.1 – 2028.12</p>
-              <h4 data-i18n="projects.p1title">【非金属插层诱导铂基二维层状序构及其燃料电池电催化性能研究】</h4>
-              <p data-i18n="projects.p1desc">【项目职责与成果：负责催化剂合成、电化学测试与数据分析】</p>
+              <h4 data-i18n="projects.p1title">非金属插层诱导铂基二维层状序构及其燃料电池电催化性能研究</h4>
+              <p data-i18n="projects.p1desc">负责催化剂的合成、电化学测试和数据分析。</p>
             </article>
           </div>
 
@@ -2464,52 +386,30 @@
             <h3 style="color:var(--deep-blue); margin-bottom:8px;" data-i18n="projects.taTitle">助教经历</h3>
 
             <article class="project-item">
-              <p class="proj-role" data-i18n="projects.ta1role">《高等无机化学》课程助教 · 2026</p>
+              <p class="proj-role" data-i18n="projects.ta1role">课程助教 · 2026</p>
               <h4 data-i18n="projects.ta1title">高等无机化学</h4>
-              <p data-i18n="projects.ta1desc">【工作内容：组织习题课、批改作业与答疑等，按实际情况补充】</p>
             </article>
 
                      </div>
             </div>
           </div>
         </details>
-        </div>
-        <!-- 面板另一侧的说明内容（桌面端显示） -->
-        <div class="stage-caption">
-          <div class="sc-num">03</div>
-          <div class="sc-title" data-i18n="projects.stageTitle">项目经历</div>
-          <p class="sc-line" data-i18n="projects.stageLine">在基金项目与三尺讲台之间，连接科研与传承。</p>
-          <div class="sc-stats"><span data-i18n="projects.stageStats">科研项目 1 · 助教经历 1</span></div>
-        </div>
       </div>
     </section>
 
     <!-- ======================================================
          六、获奖荣誉：奖学金 / 竞赛奖励
          ====================================================== -->
-    <section id="honors" class="chapter-stage chapter-stage--sunrise panel-right">
+    <section id="honors" class="chapter-stage">
       <div class="container">
-        <!-- 面板另一侧的说明内容（桌面端显示） -->
-        <div class="stage-caption">
-          <div class="sc-num">04</div>
-          <div class="sc-title" data-i18n="honors.stageTitle">获奖荣誉</div>
-          <p class="sc-line" data-i18n="honors.stageLine">每一份肯定，都是继续前行的注脚。</p>
-          <div class="sc-stats"><span data-i18n="honors.stageStats">获奖荣誉 4 项</span></div>
-        </div>
-        <div class="chapter-panel">
         <!-- 创意折叠章节：点击展开 -->
         <details class="chapter">
           <summary class="chapter-head">
-            <span class="chapter-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2a5 5 0 0 0-5 5c0 .34.04.67.1 1L5.5 9.6 7 12l1.8-1.4c.8 1 1.9 1.8 3.2 2.2V21h1.8v-8.2c1.3-.4 2.4-1.2 3.2-2.2L19 12l1.5-2.4-3.6-2.6c.06-.33.1-.66.1-1a5 5 0 0 0-5-5zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/>
-              </svg>
-            </span>
             <span class="chapter-text">
               <span class="chapter-kicker">Honors</span>
               <span class="chapter-title" data-i18n="honors.title">获奖荣誉</span>
-              <span class="chapter-sub" data-i18n="honors.sub">奖学金 · 竞赛奖励</span>
             </span>
+            <span data-i18n="honors.stageStats">2023 至 2026 年</span>
             <span class="chapter-num">04</span>
             <span class="chapter-toggle" aria-hidden="true">＋</span>
           </summary>
@@ -2519,31 +419,30 @@
 
     <article class="honor-item">
             <span class="honor-year">2026</span>
-            <span class="honor-name" data-i18n="honors.h1">【研究生学业一等奖学金】</span>
+            <span class="honor-name" data-i18n="honors.h1">研究生学业一等奖学金</span>
             <span class="honor-level" data-i18n="honors.schoolLevel">校级</span>
           </article>
 
           <article class="honor-item">
             <span class="honor-year">2025</span>
-            <span class="honor-name" data-i18n="honors.h2">【研究生学业一等奖学金】</span>
+            <span class="honor-name" data-i18n="honors.h2">研究生学业一等奖学金</span>
             <span class="honor-level" data-i18n="honors.schoolLevel">校级</span>
           </article>
 
     <article class="honor-item">
             <span class="honor-year">2024</span>
-            <span class="honor-name" data-i18n="honors.h3">【研究生学业一等奖学金】</span>
+            <span class="honor-name" data-i18n="honors.h3">研究生学业一等奖学金</span>
             <span class="honor-level" data-i18n="honors.schoolLevel">校级</span>
           </article>
 
     <article class="honor-item">
             <span class="honor-year">2023</span>
-            <span class="honor-name" data-i18n="honors.h4">【研究生学业一等奖学金】</span>
+            <span class="honor-name" data-i18n="honors.h4">研究生学业一等奖学金</span>
             <span class="honor-level" data-i18n="honors.schoolLevel">校级</span>
           </article>
             </div>
           </div>
         </details>
-        </div>
       </div>
     </section>
 
@@ -2554,7 +453,7 @@
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">Album</p>
-          <h2 data-i18n="album.title">相册</h2>
+          <h2 data-i18n="album.title">带着相机出门</h2>
         </div>
 
         <!-- <details> 折叠组件：默认收起，点击标题栏展开。
@@ -2563,7 +462,14 @@
              配置来源：assets/albums/albums.json（由 build_album.py 生成，
              含 名称/描述/封面/图片数组；描述可编辑 album_descriptions.json）。 -->
         <details class="edu-card" id="albumDetails">
-          <summary data-i18n="album.summary">生活相册（点击展开查看）</summary>
+          <summary>
+            <span class="album-strip" aria-hidden="true">
+              <img loading="lazy" src="assets/albums/烟台&amp;威海/IMG20250807124050.jpg" alt="" />
+              <img loading="lazy" src="assets/albums/樱花/DSC_3373.jpg" alt="" />
+              <img loading="lazy" src="assets/albums/科大雪景/DSC_2410.jpg" alt="" />
+            </span>
+            <span data-i18n="album.summary">校园与旅途</span>
+          </summary>
           <div class="edu-body">
             <p class="album-mode" id="albumMode" data-i18n="album.loading">正在加载相册…</p>
             <!-- 相册书架：13 本相册横向排列，左右滑动浏览 -->
@@ -2578,9 +484,9 @@
         </details>
 
         <!-- 大图查看（lightbox） -->
-        <div id="albumLightbox" class="album-lightbox" hidden>
+        <div id="albumLightbox" class="album-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
           <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">✕</button>
-          <img id="lightboxImg" src="" alt="照片大图" />
+          <img id="lightboxImg" alt="照片大图" />
           <p class="lightbox-caption" id="lightboxCaption"></p>
         </div>
       </div>
@@ -2596,6 +502,7 @@
           <h2 data-i18n="contact.title">联系方式</h2>
         </div>
 
+        <img class="avatar" src="assets/avatar.jpeg" alt="谭义的插画头像" loading="lazy" width="80" height="80" />
         <div class="contact-grid">
 
           <!-- 邮箱 -->
@@ -2606,7 +513,7 @@
               </svg>
             </div>
             <h3 data-i18n="contact.emailTitle">邮箱</h3>
-            <p data-i18n="contact.emailNote">欢迎交流与合作</p>
+            <p data-i18n="contact.emailNote">想聊聊催化、材料或摄影，欢迎来信。</p>
             <!-- ▼【可替换】邮箱地址 -->
             <a href="mailto:ty12345@mail.ustc.edu.cn">ty12345@mail.ustc.edu.cn</a>
             <p data-i18n="contact.emailAlt">备用：3313952565@qq.com</p>
@@ -2621,7 +528,7 @@
               </svg>
             </div>
             <h3 data-i18n="contact.scholarTitle">ResearchGate</h3>
-            <p data-i18n="contact.scholarNote">查看论文与科研动态</p>
+            <p data-i18n="contact.scholarNote">阅读我的论文，关注研究进展。</p>
             <!-- ▼【可替换】ResearchGate 个人主页链接 -->
             <a href="https://www.researchgate.net/profile/Yi-Tan-87/research" target="_blank" rel="noopener">
               researchgate.net/profile/Yi-Tan-87
@@ -2636,7 +543,7 @@
               </svg>
             </div>
             <h3 data-i18n="contact.orcidTitle">ORCID</h3>
-            <p data-i18n="contact.orcidNote">学术身份标识</p>
+            <p data-i18n="contact.orcidNote">通过 ORCID 查找我的研究成果。</p>
             <!-- ▼【可替换】ORCID 编号 -->
             <a href="https://orcid.org/0009-0000-6530-3270" target="_blank" rel="noopener">
               orcid.org/0009-0000-6530-3270
@@ -2773,67 +680,21 @@
        ====================================================== -->
   <footer class="site-footer">
     <p data-i18n="footer.copy">© <span id="year">2026</span> 谭义. 保留所有权利.</p>
-    <p class="footer-note" data-i18n="footer.note">以好奇心和自由探索精神做科研 · <a href="#home">回到顶部</a></p>
+    <p class="footer-note" data-i18n="footer.note">谢谢你来访 · <a href="#home">回到顶部</a></p>
   </footer>
 
   <!-- 回到顶部按钮（滚动超过一屏后显示） -->
   <button type="button" id="backToTop" class="back-to-top" aria-label="回到顶部">↑</button>
 
-  <!-- 左下角访问统计：由“不蒜子”提供，正式域名下才计数，失败时只显示 “–” -->
-  <div class="site-visits" id="siteVisits" aria-hidden="false"><span data-i18n="footer.visits">累计访问</span> <span id="busuanzi_value_site_pv">–</span> <span data-i18n="footer.times">次</span></div>
+  <!-- 访问统计数据源：由“不蒜子”提供，正式域名下才计数，失败时只显示 “–” -->
+  <div class="site-visits" id="siteVisits" hidden><span data-i18n="footer.visits">累计访问</span> <span id="busuanzi_value_site_pv">–</span> <span data-i18n="footer.times">次</span></div>
 
   <!-- 农历库（本地托管，含节日/节气/农历换算，无需外网 CDN） -->
   <script src="assets/lunar.min.js"></script>
 
   <script>
-    /* ======================================================
-       少量 JavaScript：只有三件小事
-       1. 自动更新页脚年份
-       2. 移动端汉堡菜单展开/收起
-       3. 滚动时高亮当前所在导航项
-       ====================================================== */
-
-    // 1. 页脚年份自动更新
+    // 页脚年份自动更新
     document.getElementById("year").textContent = new Date().getFullYear();
-
-    // 2. 移动端汉堡菜单
-    const navToggle = document.getElementById("navToggle");
-    const navLinks = document.getElementById("navLinks");
-
-    navToggle.addEventListener("click", function () {
-      const isOpen = navLinks.classList.toggle("open");
-      navToggle.classList.toggle("open", isOpen);
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    // 点击任一导航链接后，自动收起移动端菜单
-    navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-        navToggle.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // 3. 滚动高亮当前板块对应的导航项（对不支持 IntersectionObserver
-    //    的旧浏览器无影响，只是少了高亮效果）
-    if ("IntersectionObserver" in window) {
-      const sections = document.querySelectorAll("main section[id]");
-      const navAnchors = document.querySelectorAll(".nav-links a");
-      const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            navAnchors.forEach(function (a) {
-              a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
-            });
-          }
-        });
-      }, { rootMargin: "-35% 0px -55% 0px" });
-
-      sections.forEach(function (section) {
-        observer.observe(section);
-      });
-    }
 
     /* ======================================================
        4. 相册：圆形循环轮播（每个相册文件夹 = 一个可循环拖动的轮播）
@@ -2857,7 +718,7 @@
       const PLACEHOLDER = (function () {
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">' +
           '<rect width="100%" height="100%" fill="#e8edf3"/>' +
-          '<g fill="#9fb0c2" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">' +
+          '<g fill="#9fb0c2" font-family="sans-serif" font-size="20" text-anchor="middle">' +
           '<text x="240" y="180">Image unavailable</text></g></svg>';
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       })();
@@ -2902,7 +763,9 @@
 
       // 按当前语言取相册名 / 描述（英文优先使用配置里的英文翻译）
       function albumName(album) {
-        return currentLang === "en" && album.name_en ? album.name_en : album.name;
+        if (currentLang === "en" && album.name_en) return album.name_en;
+        if (album.name === "烟台&威海9张") return "烟台与威海 · 选集";
+        return album.name.replace("&", "与");
       }
 
       function albumDesc(album) {
@@ -2912,9 +775,21 @@
       async function loadAlbum() {
         modeEl.textContent = t("album.loading");
         try {
-          const res = await fetch("assets/albums/albums.json?t=" + Date.now());
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          data = await res.json();
+          // Browsers block fetch(file:). Use the local index from build_album.py when opened directly.
+          if (location.protocol === "file:") {
+            if (!window.localAlbums) await new Promise((resolve, reject) => {
+              const script = document.createElement("script");
+              script.onload = resolve;
+              script.onerror = reject;
+              script.src = "assets/albums/local.js";
+              document.head.append(script);
+            });
+            data = window.localAlbums;
+          } else {
+            const res = await fetch("assets/albums/albums.json", { cache: "no-cache" });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            data = await res.json();
+          }
           if (!data.albums || !data.albums.length) throw new Error("empty");
           const n = data.albums.reduce(function (s, a) { return s + a.images.length; }, 0);
           modeEl.textContent = t("album.count", { f: data.albums.length, n: n });
@@ -2929,7 +804,7 @@
       function buildCarousel(album) {
         const wrap = document.createElement("section");
         wrap.className = "ac-album";
-        wrap.setAttribute("aria-label", album.name);
+        wrap.setAttribute("aria-label", albumName(album));
 
         // 标题区：名称 + 照片数 + markdown 描述
         const head = document.createElement("div");
@@ -2943,8 +818,8 @@
           t("album.photoCount", { n: album.images.length });
         head.querySelector(".ac-desc").innerHTML = mdToHtml(albumDesc(album));
         // 描述默认两行截断，点击“展开/收起”切换
-        if (albumDesc(album)) {
-          const toggle = document.createElement("span");
+        if ((albumDesc(album) || "").length > 90 || albumDesc(album)?.includes("\n")) {
+          const toggle = document.createElement("button");
           toggle.className = "ac-desc-toggle";
           toggle.textContent = t("album.descMore");
           head.appendChild(toggle);
@@ -3003,9 +878,17 @@
           const i = wrapIndex(idx);
           const img = document.createElement("img");
           img.className = "ac-photo";
+          img.draggable = false;
           img.alt = albumName(album) + " - " + (i + 1);
           img.loading = "lazy";
           img.addEventListener("error", function () { img.src = PLACEHOLDER; });
+          if (panel === pCur) {
+            img.tabIndex = 0;
+            img.setAttribute("role", "button");
+            img.addEventListener("keydown", e => {
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); img.click(); }
+            });
+          }
           img.addEventListener("click", function () { openLightbox(img.src, img.alt); });
           img.src = photoSrc(album.images[i]);
           panel.appendChild(img);
@@ -3051,6 +934,8 @@
         }
 
         function endDrag(e) {
+          window.removeEventListener("pointerup", endDrag);
+          window.removeEventListener("pointercancel", endDrag);
           if (!state.dragState || !state.dragState.active) return;
           const dx = e.clientX - state.dragState.x;
           const dy = e.clientY - state.dragState.y;
@@ -3068,6 +953,8 @@
         }
 
         stage.addEventListener("pointerdown", function (e) {
+          window.addEventListener("pointerup", endDrag);
+          window.addEventListener("pointercancel", endDrag);
           stage.style.transform = "";
           state.dragState = {
             x: e.clientX, y: e.clientY, active: true, dragged: false,
@@ -3090,10 +977,6 @@
           track.style.transform = "translateX(" + shift + "px)";
           stage.style.transform = "translateX(" + Math.max(-10, Math.min(10, dx * 0.05)) + "px)";
         });
-
-        // 在 window 上结束拖拽，保证手指/鼠标移出轮播也能复位
-        window.addEventListener("pointerup", endDrag);
-        window.addEventListener("pointercancel", endDrag);
 
         // 拖拽后屏蔽随之触发的 click，避免误开大图
         stage.addEventListener("click", function (e) {
@@ -3129,7 +1012,7 @@
       function shelfScroll(dir) {
         const card = shelfEl.querySelector(".ac-album");
         const step = card ? (card.offsetWidth || 340) + 16 : 340;
-        if (shelfEl.scrollBy) shelfEl.scrollBy({ left: dir * step, behavior: "smooth" });
+        if (shelfEl.scrollBy) shelfEl.scrollBy({ left: dir * step, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
         else shelfEl.scrollLeft += dir * step;
       }
 
@@ -3150,17 +1033,22 @@
       window.addEventListener("pointercancel", function () { shelfDrag = null; });
 
       /* 大图查看（lightbox） */
+      lightbox.addEventListener("keydown", e => { if (e.key === "Tab") e.preventDefault(); });
+      let previousFocus;
       function openLightbox(src, caption) {
         lightboxImg.src = src;
         lightboxCaption.textContent = caption;
+        previousFocus = document.activeElement;
         lightbox.hidden = false;
+        lightboxClose.focus({ preventScroll: true });
         document.body.style.overflow = "hidden";   // 防止背景滚动
       }
 
       function closeLightbox() {
         lightbox.hidden = true;
+        previousFocus?.focus({ preventScroll:true });
         document.body.style.overflow = "";
-        lightboxImg.src = "";
+        lightboxImg.removeAttribute("src");
       }
 
       lightboxClose.addEventListener("click", closeLightbox);
@@ -3168,7 +1056,7 @@
         if (e.target === lightbox) closeLightbox();   // 点击遮罩空白处关闭
       });
 
-      /* 每次展开相册时刷新（带时间戳避开缓存） */
+      /* 展开后才载入相册 */
       albumDetails.addEventListener("toggle", function () {
         if (albumDetails.open) loadAlbum();
       });
@@ -3193,11 +1081,8 @@
        6. 回到顶部按钮
        ====================================================== */
     const backToTop = document.getElementById("backToTop");
-    window.addEventListener("scroll", function () {
-      backToTop.classList.toggle("show", window.scrollY > 600);
-    });
     backToTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     });
 
     /* ======================================================
@@ -3212,46 +1097,34 @@
     }
 
     /* ======================================================
-       8. 保证所有章节默认收起
-       （兼容手机浏览器缓存旧状态、或从返回导航恢复展开状态）
-       ====================================================== */
-    function collapseChapters() {
-      document.querySelectorAll("details.chapter, #albumDetails").forEach(function (d) {
-        d.open = false;
-      });
-    }
-
-    document.addEventListener("DOMContentLoaded", collapseChapters);
-    window.addEventListener("pageshow", collapseChapters);
-
-    /* ======================================================
        9. 语言切换（中文 / English）
        ====================================================== */
     const I18N = {
       zh: {
+        "research.art": "概念示意 · 拖动旋转",
+        "view": "只看风景", "back": "返回主页",
+        "scene.2": "云上清晨",
+        "scene.1": "风过草野",
+        "scene.0": "向海而行",
+        "explore": "探索研究方向",
+        "skip": "跳至正文",
+        "hero.focus": "低维材料　·　界面化学　·　能源电催化",
         "nav.home": "首页", "nav.research": "研究方向", "nav.education": "教育经历",
         "nav.publications": "论文成果", "nav.projects": "项目经历", "nav.honors": "获奖荣誉",
         "nav.album": "相册", "nav.contact": "联系方式",
         "theme.light": "亮色", "theme.dark": "暗色", "theme.auto": "跟随系统",
-        "hero.title": "博士研究生",
-        "hero.affil": "化学与材料科学学院 · 中国科学技术大学",
-        "hero.tag1": "低维金属纳米材料", "hero.tag2": "界面外延生长",
-        "hero.tag3": "能源小分子转化", "hero.tag4": "精细结构表征",
-        "hero.quote": "科研如登山——目标清晰，路径自由。",
+        "hero.title": "无机化学博士研究生",
+        "hero.affil": "中国科学技术大学 · 化学与材料科学学院",
+        "hero.quote": "在原子与星辰之间，<br>留一片旷野。",
         "research.title": "研究方向",
-        "research.p1": "化学反应的极限，往往不是热力学，而是动力学——催化剂，正是打破这一极限的钥匙。研究以低维贵金属基纳米材料为核心，追问一个根本性的科学问题：能否在原子尺度上精确设计催化活性位点，让能源小分子被高效活化，并沿着我们设定的路径精准转化？",
-        "research.p2": "我始终相信，催化性能并非偶然，而是由原子尺度的结构决定的。围绕这一信念，致力于建立从材料设计、结构表征到性能验证的完整研究路径：以界面外延生长为手段，在异质界面上构筑晶格匹配的纳米结构；以表界面限域合成开辟新范式，将金属-非金属键合引入贵金属体系，发展二维金属间化合物等新型低维材料平台；并结合原位与多尺度表征，在真实反应条件下追踪结构与电子态的演化，让机理与性能相互印证。",
-        "research.p3": "研究的意义，在于让分子尺度的洞察转化为真实世界的变革——更高效的能量转化、更清洁的化学过程、更可持续的未来。我的目标，是让每一颗经过设计的活性位点，都能在真实器件中兑现其潜力。",
-        "research.c1t": "低维金属纳米材料可控合成",
-        "research.c1d": "结构决定性能，合成决定结构。通过界面外延生长与表界面限域合成，在原子尺度上“雕刻”低维贵金属基材料，为活性位点的精准构筑提供新平台。",
-        "research.c2t": "多尺度精细结构表征",
-        "research.c2d": "看见，才能理解。综合 TEM/HRTEM、HAADF-STEM、XRD、XPS、XAFS 与同步辐射原位技术，在真实反应条件下追踪结构与电子态的演化，为催化机理提供原子级证据。",
-        "research.c3t": "电催化与能源小分子转化",
-        "research.c3d": "从活性位点到反应机理。聚焦氢气、氧气、二氧化碳等能源小分子的活化与选择性转化，打通材料设计到性能验证的完整链条，让原子尺度的设计兑现为宏观性能。",
+        "research.c1t": "低维材料与界面工程",
+        "research.c1d": "界面外延生长与限域合成",
+        "research.c2t": "局域配位与电子结构",
+        "research.c2d": "活性位点的原位表征与动态演化",
+        "research.c3t": "分子活化与反应路径",
+        "research.c3d": "氢气、氧气与二氧化碳的电催化转化",
         "education.title": "教育经历", "education.sub": "点击展开求学时间线",
-        "education.stageTitle": "教育经历",
-        "education.stageLine": "从材料化学出发，一路走向无机化学的前沿。",
-        "education.stageStats": "博士 · 硕士 · 学士",
+        "education.stageStats": "材料化学 · 无机化学",
         "education.deg1": "博士研究生 · 无机化学",
         "education.school1": "中国科学技术大学（导师：吴长征）",
         "education.deg2": "硕士研究生 · 无机化学",
@@ -3259,9 +1132,7 @@
         "education.deg3": "本科 · 材料化学",
         "education.school3": "中国科学技术大学",
         "publications.title": "论文成果", "publications.sub": "已发表 · 在投 · 专利",
-        "publications.stageTitle": "论文成果",
-        "publications.stageLine": "把每一个科学问题，写进经受同行评审的篇章。",
-        "publications.stageStats": "已发表 3 · 在投 2 · 专利 3",
+        "publications.stageStats": "已发表 3 篇 · 在投 2 篇 · 专利 3 项",
         "publications.published": "已发表", "publications.pending": "在投 / 准备中",
         "publications.patents": "专利", "publications.patentTag": "专利", "publications.pubNo": "公开号：",
         "publications.doiPending": "DOI：接收后补充",
@@ -3277,35 +1148,30 @@
         "publications.pat3t": "一种氢燃料电池与锂电池混合动力无人机",
         "publications.pat3meta": "发明人：程晗，桂仁杰，<strong>谭义</strong>",
         "projects.title": "项目经历", "projects.sub": "科研项目 · 助教经历",
-        "projects.stageTitle": "项目经历",
-        "projects.stageLine": "在基金项目与三尺讲台之间，连接科研与传承。",
-        "projects.stageStats": "科研项目 1 · 助教经历 1",
+        "projects.stageStats": "科研项目与课程助教",
         "projects.researchTitle": "科研项目", "projects.taTitle": "助教经历",
         "projects.p1role": "中国科学技术大学青年创新基金 · 项目成员 · 2027.1 – 2028.12",
-        "projects.p1title": "【非金属插层诱导铂基二维层状序构及其燃料电池电催化性能研究】",
-        "projects.p1desc": "【项目职责与成果：负责催化剂合成、电化学测试与数据分析】",
-        "projects.ta1role": "《高等无机化学》课程助教 · 2026",
+        "projects.p1title": "非金属插层诱导铂基二维层状序构及其燃料电池电催化性能研究",
+        "projects.p1desc": "负责催化剂的合成、电化学测试和数据分析。",
+        "projects.ta1role": "课程助教 · 2026",
         "projects.ta1title": "高等无机化学",
-        "projects.ta1desc": "【工作内容：组织习题课、批改作业与答疑等，按实际情况补充】",
         "honors.title": "获奖荣誉", "honors.sub": "奖学金 · 竞赛奖励",
-        "honors.stageTitle": "获奖荣誉",
-        "honors.stageLine": "每一份肯定，都是继续前行的注脚。",
-        "honors.stageStats": "获奖荣誉 4 项",
-        "honors.h1": "【研究生学业一等奖学金】", "honors.h2": "【研究生学业一等奖学金】",
-        "honors.h3": "【研究生学业一等奖学金】", "honors.h4": "【研究生学业一等奖学金】",
+        "honors.stageStats": "2023 至 2026 年",
+        "honors.h1": "研究生学业一等奖学金", "honors.h2": "研究生学业一等奖学金",
+        "honors.h3": "研究生学业一等奖学金", "honors.h4": "研究生学业一等奖学金",
         "honors.schoolLevel": "校级",
-        "album.title": "相册", "album.summary": "生活相册（点击展开查看）",
+        "album.title": "带着相机出门", "album.summary": "校园与旅途",
         "album.loading": "正在加载相册…",
-        "album.count": "共 {f} 本相册、{n} 张照片，左右滑动循环浏览。",
+        "album.count": "共 {f} 本相册，{n} 张照片。左右滑动看下一张。",
         "album.fail": "相册配置加载失败：请先在项目目录运行 python build_album.py 生成相册资源。",
         "album.photoCount": "{n} 张照片",
         "album.prev": "← 上一页", "album.next": "下一页 →",
         "album.descMore": "展开 ▾", "album.descLess": "收起 ▴",
                 "contact.title": "联系方式",
-        "contact.emailTitle": "邮箱", "contact.emailNote": "欢迎交流与合作",
+        "contact.emailTitle": "邮箱", "contact.emailNote": "想聊聊催化、材料或摄影，欢迎来信。",
         "contact.emailAlt": "备用：3313952565@qq.com",
-        "contact.scholarTitle": "ResearchGate", "contact.scholarNote": "查看论文与科研动态",
-        "contact.orcidTitle": "ORCID", "contact.orcidNote": "学术身份标识",
+        "contact.scholarTitle": "ResearchGate", "contact.scholarNote": "阅读我的论文，关注研究进展。",
+        "contact.orcidTitle": "ORCID", "contact.orcidNote": "通过 ORCID 查找我的研究成果。",
         "site.title": "站点统计 · 日历时钟",
         "grad.title": "毕业倒计时 · 每日语录", "grad.daysLeft": "距离毕业还剩",
         "grad.done": "毕业快乐 🎓", "grad.quote": "每日语录", "grad.quoteNext": "换一条",
@@ -3318,33 +1184,34 @@
         "cal.title": "日历 · 时钟", "cal.backToday": "今天",
         "cal.prevMonth": "上个月", "cal.nextMonth": "下个月",
         "footer.copy": "© <span id=\"year\">{y}</span> 谭义. 保留所有权利.",
-        "footer.note": "以好奇心和自由探索精神做科研 · <a href=\"#home\">回到顶部</a>",
+        "footer.note": "谢谢你来访 · <a href=\"#home\">回到顶部</a>",
         "footer.visits": "累计访问", "footer.times": "次"
       },
       en: {
+        "research.art": "Concept · Drag to rotate",
+        "view": "View scenery", "back": "Back to profile",
+        "scene.2": "First light",
+        "scene.1": "Grasslands",
+        "scene.0": "Open sea",
+        "explore": "Explore research",
+        "skip": "Skip to content",
+        "hero.focus": "Low-dimensional materials · Interfacial chemistry · Electrocatalysis",
         "nav.home": "Home", "nav.research": "Research", "nav.education": "Education",
         "nav.publications": "Publications", "nav.projects": "Projects", "nav.honors": "Honors",
         "nav.album": "Album", "nav.contact": "Contact",
         "theme.light": "Light", "theme.dark": "Dark", "theme.auto": "System",
-        "hero.title": "Ph.D. Candidate",
-        "hero.affil": "School of Chemistry and Materials Science · University of Science and Technology of China",
-        "hero.tag1": "Low-dimensional Metal Nanomaterials", "hero.tag2": "Interfacial Epitaxial Growth",
-        "hero.tag3": "Energy Small-molecule Conversion", "hero.tag4": "Advanced Characterization",
-        "hero.quote": "Research is like climbing — a clear goal, yet freedom in the path.",
+        "hero.title": "Ph.D. Candidate in Inorganic Chemistry",
+        "hero.affil": "University of Science and Technology of China<br>School of Chemistry and Materials Science",
+        "hero.quote": "Between atoms and stars,<br>leave room for the wild.",
         "research.title": "Research Interests",
-        "research.p1": "The limits of a chemical reaction are often kinetic rather than thermodynamic — catalysts are the key to breaking them. My research centers on low-dimensional noble-metal nanomaterials, asking a fundamental question: can we design catalytic active sites at the atomic scale, so that energy small molecules are efficiently activated and selectively converted along the pathways we define?",
-        "research.p2": "I believe catalytic performance is not accidental but dictated by atomic-scale structure. Around this conviction, I build a complete pipeline from materials design and structural characterization to performance validation: interfacial epitaxial growth constructs lattice-matched nanostructures on heterogeneous interfaces; surface–interface confined synthesis introduces metal–nonmetal bonding into noble-metal systems, developing new low-dimensional platforms such as two-dimensional intermetallics; combined with in situ and multiscale characterization under real reaction conditions, mechanism and performance corroborate each other.",
-        "research.p3": "The meaning of research lies in turning molecular-scale insight into real-world change — more efficient energy conversion, cleaner chemical processes, and a more sustainable future. My goal is to let every designed active site fulfill its potential in real devices.",
-        "research.c1t": "Controllable Synthesis of Low-dimensional Nanomaterials",
-        "research.c1d": "Structure dictates performance; synthesis dictates structure. Through interfacial epitaxial growth and surface–interface confined synthesis, I sculpt low-dimensional noble-metal materials at the atomic scale, providing new platforms for precise active-site construction.",
-        "research.c2t": "Multiscale Structural Characterization",
-        "research.c2d": "Seeing is understanding. Combining TEM/HRTEM, HAADF-STEM, XRD, XPS, XAFS and synchrotron in situ techniques, I track the evolution of structure and electronic states under real reaction conditions, offering atomic-level evidence for catalytic mechanisms.",
-        "research.c3t": "Electrocatalysis & Energy Small-molecule Conversion",
-        "research.c3d": "From active sites to reaction mechanisms. Focusing on the activation and selective conversion of H2, O2 and CO2, I bridge the full chain from materials design to performance validation, translating atomic-scale design into macroscopic performance.",
+        "research.c1t": "Low-dimensional materials and interfaces",
+        "research.c1d": "Interfacial epitaxy and confined synthesis",
+        "research.c2t": "Local coordination and electronic structure",
+        "research.c2d": "Tracking active sites in situ as reactions unfold",
+        "research.c3t": "Molecular activation and reaction pathways",
+        "research.c3d": "Electrocatalytic conversion of H₂, O₂ and CO₂",
         "education.title": "Education", "education.sub": "Click to expand the timeline",
-        "education.stageTitle": "Education",
-        "education.stageLine": "Starting from materials chemistry, journeying toward the frontiers of inorganic chemistry.",
-        "education.stageStats": "Ph.D. · M.S. · B.S.",
+        "education.stageStats": "Materials and inorganic chemistry",
         "education.deg1": "Ph.D. Candidate · Inorganic Chemistry",
         "education.school1": "University of Science and Technology of China (Supervisor: Changzheng Wu)",
         "education.deg2": "M.S. Student · Inorganic Chemistry",
@@ -3352,9 +1219,7 @@
         "education.deg3": "B.S. · Materials Chemistry",
         "education.school3": "University of Science and Technology of China",
         "publications.title": "Publications", "publications.sub": "Published · Submitted · Patents",
-        "publications.stageTitle": "Publications",
-        "publications.stageLine": "Turning every scientific question into peer-reviewed chapters.",
-        "publications.stageStats": "Published 3 · Submitted 2 · Patents 3",
+        "publications.stageStats": "3 published · 2 submitted · 3 patents",
         "publications.published": "Published", "publications.pending": "Submitted / In Preparation",
         "publications.patents": "Patents", "publications.patentTag": "Patent", "publications.pubNo": "Pub. No.: ",
         "publications.doiPending": "DOI: to be added",
@@ -3370,35 +1235,30 @@
         "publications.pat3t": "Hybrid Unmanned Aerial Vehicle Powered by Hydrogen Fuel Cell and Lithium Battery",
         "publications.pat3meta": "Inventors: Han Cheng, Renjie Gui, <strong>Yi Tan</strong>",
         "projects.title": "Projects", "projects.sub": "Research Projects · Teaching Assistant",
-        "projects.stageTitle": "Projects",
-        "projects.stageLine": "Between funded research and the teaching podium: connecting discovery with mentorship.",
-        "projects.stageStats": "Research 1 · Teaching 1",
+        "projects.stageStats": "Research and teaching",
         "projects.researchTitle": "Research Projects", "projects.taTitle": "Teaching Assistant",
         "projects.p1role": "USTC Youth Innovation Fund · Team Member · 2027.1 – 2028.12",
         "projects.p1title": "Nonmetal-Intercalation-Induced Two-Dimensional Layered Platinum-Based Structures and Their Fuel-Cell Electrocatalytic Performance",
-        "projects.p1desc": "Responsibilities & outcomes: catalyst synthesis, electrochemical testing, and data analysis",
-        "projects.ta1role": "Teaching Assistant, Advanced Inorganic Chemistry · 2026",
+        "projects.p1desc": "My role covers catalyst synthesis, electrochemical measurements and data analysis.",
+        "projects.ta1role": "Teaching assistant · 2026",
         "projects.ta1title": "Advanced Inorganic Chemistry",
-        "projects.ta1desc": "Duties: organize problem sessions, grade assignments, and hold office hours (to be updated)",
         "honors.title": "Honors", "honors.sub": "Scholarships · Awards",
-        "honors.stageTitle": "Honors",
-        "honors.stageLine": "Every recognition is a footnote for the journey ahead.",
-        "honors.stageStats": "4 awards",
+        "honors.stageStats": "2023 to 2026",
         "honors.h1": "Graduate Academic Excellence Scholarship (First Class)", "honors.h2": "Graduate Academic Excellence Scholarship (First Class)",
         "honors.h3": "Graduate Academic Excellence Scholarship (First Class)", "honors.h4": "Graduate Academic Excellence Scholarship (First Class)",
         "honors.schoolLevel": "University",
-        "album.title": "Album", "album.summary": "Life Album (click to expand)",
+        "album.title": "Through my lens", "album.summary": "On campus and on the road",
         "album.loading": "Loading album…",
-        "album.count": "{f} albums, {n} photos — swipe left/right to browse.",
+        "album.count": "{n} photos in {f} albums. Swipe to browse.",
         "album.fail": "Album config failed to load: run python build_album.py first.",
         "album.photoCount": "{n} photos",
         "album.prev": "← Prev", "album.next": "Next →",
         "album.descMore": "More ▾", "album.descLess": "Less ▴",
                 "contact.title": "Contact",
-        "contact.emailTitle": "Email", "contact.emailNote": "Welcome to connect and collaborate",
+        "contact.emailTitle": "Email", "contact.emailNote": "Feel free to write about catalysis, materials or photography.",
         "contact.emailAlt": "Alt: 3313952565@qq.com",
-        "contact.scholarTitle": "ResearchGate", "contact.scholarNote": "Publications & research updates",
-        "contact.orcidTitle": "ORCID", "contact.orcidNote": "Researcher identifier",
+        "contact.scholarTitle": "ResearchGate", "contact.scholarNote": "Browse my papers and research updates.",
+        "contact.orcidTitle": "ORCID", "contact.orcidNote": "Find my work on ORCID.",
         "site.title": "Site Stats · Calendar & Clock",
         "grad.title": "Graduation Countdown · Daily Quote", "grad.daysLeft": "Days until graduation",
         "grad.done": "Graduation Day 🎓", "grad.quote": "Daily Quote", "grad.quoteNext": "Another",
@@ -3411,7 +1271,7 @@
         "cal.title": "Calendar · Clock", "cal.backToday": "Today",
         "cal.prevMonth": "Previous month", "cal.nextMonth": "Next month",
         "footer.copy": "© <span id=\"year\">{y}</span> Tan Yi. All rights reserved.",
-        "footer.note": "Curious, free-spirited research · <a href=\"#home\">Back to top</a>",
+        "footer.note": "Thanks for visiting · <a href=\"#home\">Back to the top</a>",
         "footer.visits": "Total visits", "footer.times": ""
       }
     };
@@ -3439,7 +1299,7 @@
         if (key === "footer.copy") params.y = document.getElementById("year").textContent;
         el.innerHTML = t(key, params);
       });
-      if (typeof window.albumRefresh === "function") window.albumRefresh();
+      if (document.getElementById("albumDetails").open) window.albumRefresh();
       if (typeof window.siteRefresh === "function") window.siteRefresh();
     }
 
@@ -3557,7 +1417,7 @@
 
     // 加载并展示“今日访问 / 今日访客”
     function loadTodayStats() {
-      if (!TODAY_API.enabled || !TODAY_API.workspace) return;
+      if (location.hostname !== "ustctanyi.github.io" || !TODAY_API.enabled || !TODAY_API.workspace) return;
       const elPv = document.getElementById("statTodayPv");
       const elUv = document.getElementById("statTodayUv");
       if (!elPv) return;
@@ -3874,7 +1734,7 @@
         const cls = ["cal-cell"];
         if (!inMonth) cls.push("dim");
 
-        let dayText = String(dayNum);
+        const dayText = String(dt.getDate());
         let lunarText = "";
         let festText = "";
 
@@ -3963,5 +1823,8 @@
     applyLanguage();
     applyTheme();
   </script>
+  <script src="assets/home.js"></script>
+  <script src="assets/landscapes.js"></script>
+  <script src="assets/research.js"></script>
 </body>
 </html>

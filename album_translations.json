@@ -1,54 +1,54 @@
 {
   "天柱山": {
     "name": "Tianzhu Mountain",
-    "description": "A trip to Tianzhu Mountain: towering peaks, seas of clouds, and time spent together.\n\nClimbed during the Qingming Festival; as the mist parted, the peaks rose like pillars."
+    "description": "Mount Tianzhu at Qingming. As the mist lifted, granite peaks emerged from the clouds."
   },
   "徽班": {
     "name": "Hui Opera Troupe",
-    "description": "Memories of the Hui opera troupe: the stage, light and shadow, and the companions beside you."
+    "description": "The stage lights came up. The audience became rows of silhouettes."
   },
   "慧园": {
     "name": "Hui Garden",
-    "description": "Hui Garden through the seasons: every plant on campus is a quiet poem of everyday life."
+    "description": "Greenery by day, lanterns along the covered walkways by night."
   },
   "春日赏樱": {
     "name": "Spring Cherry Blossoms",
-    "description": "Cherry blossom paths in spring, pink and white — a season in full bloom."
+    "description": "When the cherry trees bloom, I like taking the long way around."
   },
   "景德镇": {
     "name": "Jingdezhen",
-    "description": "A trip to Jingdezhen: kiln fire, porcelain charm, and the rhythm of a small town."
+    "description": "Porcelain and everyday life in the streets of Jingdezhen."
   },
   "樱花": {
     "name": "Cherry Blossoms",
-    "description": "The days when the campus cherry blossoms were in full bloom."
+    "description": "Cherry blossoms on campus, with patches of blue sky between the branches."
   },
   "济南": {
     "name": "Jinan",
-    "description": "A trip to Jinan, the City of Springs: Baotu Spring, Daming Lake, and the bustle of the streets."
+    "description": "Baotu Spring, Daming Lake and a few streets along the way."
   },
   "烟台&威海": {
     "name": "Yantai & Weihai",
-    "description": "A coastal trip to Yantai and Weihai: sea breeze, waves, and sunsets.\n\n- Yantai: a long coastline, the evening sun gilding the sea\n- Weihai: a quiet small city, made for strolling"
+    "description": "Between Yantai and Weihai, waves break over the rocks by day and harbor lights ripple on the water at night."
   },
   "烟台&威海9张": {
     "name": "Yantai & Weihai (Selected)",
-    "description": "A few selected shots of the coast."
+    "description": "From the distant coastline to a tiny crab on a fingertip."
   },
   "科大雪景": {
     "name": "USTC Winter Snow",
-    "description": "A winter day at USTC: snow over the campus, quiet and pure."
+    "description": "Snow changed the colors of a familiar campus."
   },
   "苏州园林": {
     "name": "Suzhou Gardens",
-    "description": "Suzhou gardens: winding paths, and light painted into the scenery."
+    "description": "Every turn in a Suzhou garden brings a different view."
   },
   "苏州风景": {
     "name": "Suzhou Scenery",
-    "description": "Suzhou through the lens: bridges over small streams, garden lanes, and old-town charm."
+    "description": "Beyond the gardens, a slow walk past bridges and canals."
   },
   "蜀山": {
     "name": "Shushan",
-    "description": "A hike up Shushan: where mountain colors meet the open sky."
+    "description": "A patch of sky through the branches on Shushan."
   }
 }

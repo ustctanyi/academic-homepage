@@ -123,6 +123,12 @@ def main():
     with open(os.path.join(OUT, "albums.json"), "w", encoding="utf-8") as f:
         json.dump({"albums": book_albums}, f, ensure_ascii=False, indent=1)
 
+    # 直接双击打开 index.html 时，使用本地脚本读取同一份相册数据。
+    with open(os.path.join(OUT, "local.js"), "w", encoding="utf-8") as f:
+        f.write("window.localAlbums = ")
+        json.dump({"albums": book_albums}, f, ensure_ascii=False, indent=1)
+        f.write(";\n")
+
     total = sum(len(f["photos"]) for f in result)
     print("完成：%d 个文件夹，%d 张照片 -> assets/albums/" % (len(result), total))
 

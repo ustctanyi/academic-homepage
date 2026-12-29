@@ -2,7 +2,7 @@
  "albums": [
   {
    "name": "天柱山",
-   "description": "天柱山之行：奇峰、云海与同行时光。\n\n清明时节登临天柱山，雾散云开，群峰如柱。",
+   "description": "清明登天柱山。雾一散，石峰就从云里露了出来。",
    "cover": "天柱山/IMG20240405074422.jpg",
    "images": [
     "天柱山/IMG20240405074422.jpg",
@@ -16,11 +16,11 @@
     "天柱山/IMG20240405100638.jpg"
    ],
    "name_en": "Tianzhu Mountain",
-   "description_en": "A trip to Tianzhu Mountain: towering peaks, seas of clouds, and time spent together.\n\nClimbed during the Qingming Festival; as the mist parted, the peaks rose like pillars."
+   "description_en": "Mount Tianzhu at Qingming. As the mist lifted, granite peaks emerged from the clouds."
   },
   {
    "name": "徽班",
-   "description": "徽班记忆：舞台、光影与同行的身影。",
+   "description": "台上灯亮了，台下只看得见一排排侧影。",
    "cover": "徽班/IMG20240315190304.jpg",
    "images": [
     "徽班/IMG20240315190304.jpg",
@@ -34,11 +34,11 @@
     "徽班/IMG20240315204407.jpg"
    ],
    "name_en": "Hui Opera Troupe",
-   "description_en": "Memories of the Hui opera troupe: the stage, light and shadow, and the companions beside you."
+   "description_en": "The stage lights came up. The audience became rows of silhouettes."
   },
   {
    "name": "慧园",
-   "description": "慧园四季：校园里的一草一木，皆是日常的诗意。",
+   "description": "白天看园子里的草木，入夜看灯下的回廊。",
    "cover": "慧园/DSC_1832.jpg",
    "images": [
     "慧园/DSC_1832.jpg",
@@ -70,11 +70,11 @@
     "慧园/IMG20251220192952.jpg"
    ],
    "name_en": "Hui Garden",
-   "description_en": "Hui Garden through the seasons: every plant on campus is a quiet poem of everyday life."
+   "description_en": "Greenery by day, lanterns along the covered walkways by night."
   },
   {
    "name": "春日赏樱",
-   "description": "春日的樱花道，粉白相间，记录一段花开时节。",
+   "description": "春天的路，多绕一点也好。",
    "cover": "春日赏樱/IMG20240331163609.jpg",
    "images": [
     "春日赏樱/IMG20240331163609.jpg",
@@ -88,11 +88,11 @@
     "春日赏樱/IMG20240331171320.jpg"
    ],
    "name_en": "Spring Cherry Blossoms",
-   "description_en": "Cherry blossom paths in spring, pink and white — a season in full bloom."
+   "description_en": "When the cherry trees bloom, I like taking the long way around."
   },
   {
    "name": "景德镇",
-   "description": "景德镇之旅：窑火、瓷韵与小镇生活。",
+   "description": "在景德镇，沿着街巷看瓷器，也看瓷器之外的日常。",
    "cover": "景德镇/DSC_2595.jpg",
    "images": [
     "景德镇/DSC_2595.jpg",
@@ -140,11 +140,11 @@
     "景德镇/DSC_2802.jpg"
    ],
    "name_en": "Jingdezhen",
-   "description_en": "A trip to Jingdezhen: kiln fire, porcelain charm, and the rhythm of a small town."
+   "description_en": "Porcelain and everyday life in the streets of Jingdezhen."
   },
   {
    "name": "樱花",
-   "description": "校园樱花盛开的日子。",
+   "description": "校园里的樱花。抬头，花枝间还有一小块蓝天。",
    "cover": "樱花/DSC_3373.jpg",
    "images": [
     "樱花/DSC_3373.jpg",
@@ -161,11 +161,11 @@
     "樱花/DSC_3384.jpg"
    ],
    "name_en": "Cherry Blossoms",
-   "description_en": "The days when the campus cherry blossoms were in full bloom."
+   "description_en": "Cherry blossoms on campus, with patches of blue sky between the branches."
   },
   {
    "name": "济南",
-   "description": "泉城济南之行：趵突泉、大明湖与街巷烟火。",
+   "description": "从趵突泉到大明湖，也留几张给路过的街巷。",
    "cover": "济南/DSC_1999.jpg",
    "images": [
     "济南/DSC_1999.jpg",
@@ -209,11 +209,11 @@
     "济南/IMG20260101000100.jpg"
    ],
    "name_en": "Jinan",
-   "description_en": "A trip to Jinan, the City of Springs: Baotu Spring, Daming Lake, and the bustle of the streets."
+   "description_en": "Baotu Spring, Daming Lake and a few streets along the way."
   },
   {
    "name": "烟台&威海",
-   "description": "烟台威海滨海之旅：海风、浪花与日落。\n\n- 烟台：海岸线漫长，夕阳把海面染成金色\n- 威海：小城安静，适合慢慢走",
+   "description": "从烟台到威海。白天看浪花翻过礁石，入夜看港口的灯倒映在水里。",
    "cover": "烟台&威海/IMG20250805094445.jpg",
    "images": [
     "烟台&威海/IMG20250805094445.jpg",
@@ -372,11 +372,11 @@
     "烟台&威海/IMG20250807150946.jpg"
    ],
    "name_en": "Yantai & Weihai",
-   "description_en": "A coastal trip to Yantai and Weihai: sea breeze, waves, and sunsets.\n\n- Yantai: a long coastline, the evening sun gilding the sea\n- Weihai: a quiet small city, made for strolling"
+   "description_en": "Between Yantai and Weihai, waves break over the rocks by day and harbor lights ripple on the water at night."
   },
   {
    "name": "烟台&威海9张",
-   "description": "精选的几张海滨光影。",
+   "description": "镜头从远处的海岸线，移到指尖的小螃蟹。",
    "cover": "烟台&威海9张/IMG20250805094156.jpg",
    "images": [
     "烟台&威海9张/IMG20250805094156.jpg",
@@ -411,11 +411,11 @@
     "烟台&威海9张/IMG20250807124130.jpg"
    ],
    "name_en": "Yantai & Weihai (Selected)",
-   "description_en": "A few selected shots of the coast."
+   "description_en": "From the distant coastline to a tiny crab on a fingertip."
   },
   {
    "name": "科大雪景",
-   "description": "科大冬日：雪落校园，安静而纯粹。",
+   "description": "一场雪过后，熟悉的校园换了颜色。",
    "cover": "科大雪景/DSC_2410.jpg",
    "images": [
     "科大雪景/DSC_2410.jpg",
@@ -430,11 +430,11 @@
     "科大雪景/DSC_2448.jpg"
    ],
    "name_en": "USTC Winter Snow",
-   "description_en": "A winter day at USTC: snow over the campus, quiet and pure."
+   "description_en": "Snow changed the colors of a familiar campus."
   },
   {
    "name": "苏州园林",
-   "description": "苏州园林：曲径通幽处，光影入画来。",
+   "description": "在园子里拐个弯，眼前的景就换了。",
    "cover": "苏州园林/IMG20240501092717.jpg",
    "images": [
     "苏州园林/IMG20240501092717.jpg",
@@ -479,11 +479,11 @@
     "苏州园林/IMG20240502144909.jpg"
    ],
    "name_en": "Suzhou Gardens",
-   "description_en": "Suzhou gardens: winding paths, and light painted into the scenery."
+   "description_en": "Every turn in a Suzhou garden brings a different view."
   },
   {
    "name": "苏州风景",
-   "description": "苏州行摄：小桥流水、园林巷陌。",
+   "description": "走出园林，沿着小桥和水巷慢慢逛。",
    "cover": "苏州风景/IMG20240430121626.jpg",
    "images": [
     "苏州风景/IMG20240430121626.jpg",
@@ -556,11 +556,11 @@
     "苏州风景/IMG20240501093157.jpg"
    ],
    "name_en": "Suzhou Scenery",
-   "description_en": "Suzhou through the lens: bridges over small streams, garden lanes, and old-town charm."
+   "description_en": "Beyond the gardens, a slow walk past bridges and canals."
   },
   {
    "name": "蜀山",
-   "description": "蜀山登览：山色与天光的相遇。",
+   "description": "在蜀山，隔着树梢看天。",
    "cover": "蜀山/IMG20240225134707.jpg",
    "images": [
     "蜀山/IMG20240225134707.jpg",
@@ -574,7 +574,7 @@
     "蜀山/IMG20240225142050.jpg"
    ],
    "name_en": "Shushan",
-   "description_en": "A hike up Shushan: where mountain colors meet the open sky."
+   "description_en": "A patch of sky through the branches on Shushan."
   }
  ]
 }
